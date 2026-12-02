@@ -1,0 +1,49 @@
+import Button from "@mui/material/Button"
+import Container from "@mui/material/Container"
+import Stack from "@mui/material/Stack"
+import TextField from "@mui/material/TextField"
+
+import { useState, type SubmitEvent } from "react";
+import { forgotPassword } from "../features/auth/api/forgotPassword";
+import { useSearchParams } from "react-router";
+import { ResetPassword } from "../features/auth/components/ResetPassword";
+
+export function ForgotPassword() {
+  const [searchParams] = useSearchParams();
+  const code = searchParams.get("code");
+
+  const [email, setEmail] = useState<string>("");
+  const [completed, setCompleted] = useState(false);
+  const onSubmit = async (event: SubmitEvent) => {
+    event.preventDefault();
+    await forgotPassword(email);
+    setCompleted(true);
+  };
+
+  if (code) {
+    return <ResetPassword code={code} />;
+  }
+  return (
+    <Container component="form" onSubmit={onSubmit}>
+      <Stack sx={{ gap: 2 }}>
+        <TextField
+          value={email}
+          onChange={(e) => setEmail(e.currentTarget.value)}
+          margin="none"
+          required
+          fullWidth
+          label="E-mail"
+          slotProps={{ input: { "aria-label": "E-mail" } }}
+          name="email"
+          autoComplete="email"
+          autoFocus
+        />
+        <Button type="submit" fullWidth variant="contained">
+          Réinitialiser mon mot de passe
+        </Button>
+        {completed && <span>done</span>}
+        {code && <span>{code}</span>}
+      </Stack>
+    </Container>
+  );
+}

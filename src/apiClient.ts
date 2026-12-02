@@ -1,0 +1,70 @@
+const API_URL = import.meta.env.VITE_API_URL;
+
+type UnauthorizedHandler = () => Promise<void>;
+
+let unauthorizedHandler: UnauthorizedHandler | null = null;
+
+export function setUnauthorizedHandler(handler: UnauthorizedHandler) {
+  unauthorizedHandler = handler;
+}
+
+export const apiClient = {
+  async get(path: string) {
+    return request(path, { method: "GET" });
+  },
+
+  async post(path: string, body?: unknown) {
+    return request(path, {
+      method: "POST",
+      body: JSON.stringify(body),
+    });
+  },
+
+  async put(path: string, body?: unknown) {
+    return request(path, {
+      method: "PUT",
+      body: JSON.stringify(body),
+    });
+  },
+
+  async delete(path: string) {
+    return request(path, { method: "DELETE" });
+  },
+};
+
+async function request(
+  path: string,
+  options: RequestInit,
+  noRetry: boolean = false,
+) {
+  const token = sessionStorage.getItem("token");
+
+  const response = await fetch(`${API_URL}/api${path}`, {
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      ...options.headers,
+    },
+  });
+
+  if (response.status === 401) {
+    sessionStorage.removeItem("token");
+
+    // Don't trigger the global handler for login failures.
+    if (path !== "/auth/local" && path !== "/auth/refresh") {
+      if (unauthorizedHandler) {
+        await unauthorizedHandler();
+        if (!noRetry) {
+          return await request(path, options, true);
+        }
+      }
+    }
+  }
+
+  if (!response.ok) {
+    throw new Error(`API error: ${response.status}`);
+  }
+
+  return await response.json();
+}

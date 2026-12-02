@@ -1,0 +1,130 @@
+import { Route, Routes } from "react-router";
+import { AuthLayout } from "./layouts/AuthLayout";
+import { RequireAuth } from "./features/auth/RequireAuth";
+import { AuthProvider } from "./features/auth/AuthProvider";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { AppLayout } from "./layouts/AppLayout";
+import { createTheme, ThemeProvider } from "@mui/material/styles";
+import type { LinkProps } from "@mui/material/Link";
+import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+import { AuthorizationGuard } from "./features/auth/components/AuthorizationGuard";
+
+import dayjs from "dayjs";
+import updateLocale from "dayjs/plugin/updateLocale";
+import { LinkBehavior } from "./components/LinkBehavior";
+import { lazy, Suspense } from "react";
+
+const Login = lazy(() =>
+  import("./routes/Login").then((module) => ({
+    default: module.Login,
+  })),
+);
+const ForgotPassword = lazy(() =>
+  import("./routes/ForgotPassword").then((module) => ({
+    default: module.ForgotPassword,
+  })),
+);
+const ShiftCreation = lazy(() =>
+  import("./routes/ShiftCreation").then((module) => ({
+    default: module.ShiftCreation,
+  })),
+);
+const Planning = lazy(() =>
+  import("./routes/Planning").then((module) => ({
+    default: module.Planning,
+  })),
+);
+const Home = lazy(() =>
+  import("./routes/Home").then((module) => ({
+    default: module.Home,
+  })),
+);
+
+dayjs.extend(updateLocale);
+dayjs.updateLocale("fr-FR", {
+  weekStart: 1,
+});
+
+const theme = createTheme({
+  palette: {
+    primary: { main: "#36478f", contrastText: "#ffffff" },
+    secondary: { main: "#1cafaf", light: "#c3e8e5" },
+    error: { main: "#eb7748", light: "#ffd9c2" },
+    warning: { main: "#e4bb0b", light: "#f7e79f" },
+  },
+  typography: {
+    h1: {
+      fontSize: "24px",
+    },
+    h2: {
+      fontSize: "22px",
+    },
+    h3: {
+      fontSize: "20px",
+    },
+    h4: {
+      fontSize: "20px",
+      margin: "16px 0 0",
+    },
+  },
+  components: {
+    MuiTableCell: {
+      styleOverrides: {
+        root: {
+          padding: "4px 8px",
+        },
+      },
+    },
+    MuiLink: {
+      defaultProps: {
+        component: LinkBehavior,
+      } as LinkProps,
+    },
+    MuiButtonBase: {
+      defaultProps: {
+        LinkComponent: LinkBehavior,
+      },
+    },
+  },
+});
+
+const queryClient = new QueryClient();
+
+const Loading = () => <div>Chargement...</div>;
+
+function App() {
+  return (
+    <ThemeProvider theme={theme}>
+      <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale="fr-FR">
+        <QueryClientProvider client={queryClient}>
+          <AuthProvider>
+            <Suspense fallback={<Loading />}>
+              <Routes>
+                <Route element={<AuthLayout />}>
+                  <Route path="login" element={<Login />} />
+                  <Route path="reset-password" element={<ForgotPassword />} />
+                </Route>
+                <Route element={<RequireAuth />}>
+                  <Route element={<AppLayout />}>
+                    <Route
+                      path="shift"
+                      element={<AuthorizationGuard role="Capitainerie" />}
+                    >
+                      <Route path="create" element={<ShiftCreation />} />
+                    </Route>
+                    <Route path="planning" element={<Planning />} />
+                    <Route index element={<Home />} />
+                  </Route>
+                </Route>
+              </Routes>
+            </Suspense>
+          </AuthProvider>
+        </QueryClientProvider>
+      </LocalizationProvider>
+    </ThemeProvider>
+  );
+}
+
+export default App;

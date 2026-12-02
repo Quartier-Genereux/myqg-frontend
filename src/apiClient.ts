@@ -17,6 +17,7 @@ export const apiClient = {
     return request(path, {
       method: "POST",
       body: JSON.stringify(body),
+      credentials: 'include',
     });
   },
 

@@ -12,9 +12,11 @@ import ListItemIcon from "@mui/material/ListItemIcon";
 import ListItemText from "@mui/material/ListItemText";
 import Toolbar from "@mui/material/Toolbar";
 import Typography from "@mui/material/Typography";
-import { CalendarDays, Menu } from "lucide-react";
-import { useState } from "react";
+import { CalendarDays, LogOut, Menu, PartyPopper } from "lucide-react";
+import { Component, useState, type ComponentProps } from "react";
 import { useAuth } from "../features/auth/AuthContext";
+import { styled } from "@mui/material/styles";
+import { Link, NavLink, useLocation } from "react-router";
 
 const menu = [
   {
@@ -23,9 +25,39 @@ const menu = [
     icon: <CalendarDays />,
     authorizedRoles: new Set(["BG", "GO"]),
   },
+  {
+    label: "Animations",
+    to: "/animations",
+    icon: <PartyPopper />,
+    authorizedRoles: new Set(["BG", "GO"]),
+  },
 ];
 
+const MenuList = styled(List)({
+  margin: 0,
+  padding: 0,
+  alignSelf: "stretch",
+  display: "flex",
+  flexDirection: "row",
+  alignItems: "stretch",
+});
+
+const MenuItem = styled(ListItem)({
+  display: "flex",
+  alignItems: "stretch",
+  justifyContent: "stretch",
+});
+
+const MenuLink = styled(ListItemButton)(({ theme }) => ({
+  "&.active": {
+    backgroundColor: theme.palette.primary.dark,
+    color: theme.palette.primary.contrastText,
+    fontWeight: 500,
+  },
+})) as typeof ListItemButton;
+
 export function Header() {
+  const location = useLocation();
   const { logout, user } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -67,14 +99,28 @@ export function Header() {
   return (
     <>
       <AppBar position="sticky" sx={{ marginBottom: 5 }}>
-        <Container maxWidth="xl">
+        <Container>
           <Toolbar disableGutters sx={{ gap: 2 }}>
             <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
               MyQG
             </Typography>
-            <Button onClick={logout} color="inherit">
-              Déconnexion
-            </Button>
+            <MenuList sx={{ display: { sm: "none", md: "flex" } }}>
+              {menu.map((item) => (
+                <MenuItem key={item.to} disablePadding>
+                  <MenuLink component={NavLink} to={item.to}>
+                    {item.label}
+                  </MenuLink>
+                </MenuItem>
+              ))}
+            </MenuList>
+            <IconButton
+              onClick={logout}
+              color="inherit"
+              aria-label="Se déconnecter"
+              title="Se déconnecter"
+            >
+              <LogOut />
+            </IconButton>
             <IconButton
               color="inherit"
               aria-label="open drawer"

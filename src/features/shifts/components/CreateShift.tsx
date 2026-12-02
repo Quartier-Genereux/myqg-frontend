@@ -14,6 +14,8 @@ import { useUserRoles } from "../../auth/hooks/useUserRoles";
 import type { CreateShiftI } from "../schemas/Shift";
 import type { PickerValue } from "@mui/x-date-pickers/internals";
 import { createShift } from "../api/createShift";
+import { IconButton, Typography } from "@mui/material";
+import { Trash } from "lucide-react";
 
 const today = dayjs();
 
@@ -82,6 +84,38 @@ export function CreateShift() {
             onChange={setEndTime}
           />
         </Stack>
+        <Stack
+          sx={{
+            flexDirection: "row",
+            justifyContent: "space-between",
+            alignItems: "center",
+          }}
+        >
+          <Typography variant="h3">Bénévoles requis·es</Typography>
+          <Button
+            onClick={() => {
+              if (!userRoles) return;
+              const currentRoles = new Set(
+                payload.requirements.map((r) => r.role.documentId),
+              );
+              setPayload({
+                ...payload,
+                requirements: [
+                  ...payload.requirements,
+                  {
+                    role:
+                      userRoles.data.find(
+                        (role) => !currentRoles.has(role.documentId),
+                      ) ?? userRoles.data[0],
+                    minVolunteers: 1,
+                  },
+                ],
+              });
+            }}
+          >
+            Ajouter
+          </Button>
+        </Stack>
         {payload.requirements.map((requirement, index) => (
           <Stack sx={{ gap: 2, flexDirection: "row" }} key={index}>
             <FormControl sx={{ flex: 1, minWidth: 100 }}>
@@ -89,6 +123,7 @@ export function CreateShift() {
               <Select
                 label="Rôle"
                 fullWidth
+                variant="standard"
                 value={requirement.role.documentId}
                 onChange={(event) => {
                   const newRole =
@@ -155,6 +190,19 @@ export function CreateShift() {
                 });
               }}
             />
+            <IconButton
+              onClick={() => {
+                setPayload({
+                  ...payload,
+                  requirements: [
+                    ...payload.requirements.slice(0, index),
+                    ...payload.requirements.slice(index + 1),
+                  ],
+                });
+              }}
+            >
+              <Trash />
+            </IconButton>
           </Stack>
         ))}
 

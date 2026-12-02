@@ -33,8 +33,6 @@ export function ShiftRoleCell({ shift, role }: Props) {
   const registerToShift = useRegisterToShift();
   const cancelRegistration = useCancelRegistrationToShift();
 
-  console.log("user", user);
-
   const requirement = shift.requirements.find(
     (requirement) => requirement.role.documentId === role.documentId,
   );
@@ -44,10 +42,19 @@ export function ShiftRoleCell({ shift, role }: Props) {
       registration.registrationStatus === "confirmed",
   );
 
-  console.log(
-    user &&
-      user.volunteer.roles.some((role) => role.documentId === role.documentId),
+  const shiftIsOpenForRegistration =
+    !requirement ||
+    requirement.maxVolunteers === null ||
+    requirement.maxVolunteers === undefined ||
+    requirement.maxVolunteers > registeredVolunteers.length;
+  const userIsRegistered = registeredVolunteers.some(
+    (registration) =>
+      registration.volunteer.documentId === user?.volunteer.documentId,
   );
+  const userCanRegister =
+    user &&
+    !userIsRegistered &&
+    user.volunteer.roles.some((role) => role.documentId === role.documentId);
 
   return (
     <TableCell key={role.documentId}>
@@ -67,22 +74,15 @@ export function ShiftRoleCell({ shift, role }: Props) {
             </Typography>
           </Fragment>
         ))}
-        {(!requirement ||
-          requirement.maxVolunteers === null ||
-          requirement.maxVolunteers === undefined ||
-          requirement.maxVolunteers > registeredVolunteers.length) &&
-          user &&
-          user.volunteer.roles.some(
-            (role) => role.documentId === role.documentId,
-          ) && (
-            <StyledButton
-              type="button"
-              onClick={() => registerToShift(shift.documentId, role.documentId)}
-              startIcon={iconByName[role.name]}
-            >
-              Je m'inscris {role.name}
-            </StyledButton>
-          )}
+        {shiftIsOpenForRegistration && userCanRegister && (
+          <StyledButton
+            type="button"
+            onClick={() => registerToShift(shift.documentId, role.documentId)}
+            startIcon={iconByName[role.name]}
+          >
+            Je m'inscris {role.name}
+          </StyledButton>
+        )}
       </Stack>
     </TableCell>
   );

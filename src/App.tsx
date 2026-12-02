@@ -36,6 +36,11 @@ const Planning = lazy(() =>
     default: module.Planning,
   })),
 );
+const Animations = lazy(() =>
+  import("./routes/Animations").then((module) => ({
+    default: module.Animations,
+  })),
+);
 const Home = lazy(() =>
   import("./routes/Home").then((module) => ({
     default: module.Home,
@@ -114,6 +119,7 @@ function App() {
                     >
                       <Route path="create" element={<ShiftCreation />} />
                     </Route>
+                    <Route path="animations" element={<Animations />} />
                     <Route path="planning" element={<Planning />} />
                     <Route index element={<Home />} />
                   </Route>

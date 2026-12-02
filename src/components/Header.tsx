@@ -1,6 +1,5 @@
 import AppBar from "@mui/material/AppBar";
 import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
 import Container from "@mui/material/Container";
 import Divider from "@mui/material/Divider";
 import Drawer from "@mui/material/Drawer";
@@ -13,10 +12,10 @@ import ListItemText from "@mui/material/ListItemText";
 import Toolbar from "@mui/material/Toolbar";
 import Typography from "@mui/material/Typography";
 import { CalendarDays, LogOut, Menu, PartyPopper } from "lucide-react";
-import { Component, useState, type ComponentProps } from "react";
+import { useState } from "react";
 import { useAuth } from "../features/auth/AuthContext";
 import { styled } from "@mui/material/styles";
-import { Link, NavLink, useLocation } from "react-router";
+import { NavLink } from "react-router";
 
 const menu = [
   {
@@ -57,7 +56,6 @@ const MenuLink = styled(ListItemButton)(({ theme }) => ({
 })) as typeof ListItemButton;
 
 export function Header() {
-  const location = useLocation();
   const { logout, user } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
 

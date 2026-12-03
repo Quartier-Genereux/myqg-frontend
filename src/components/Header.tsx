@@ -102,7 +102,7 @@ export function Header() {
             <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
               MyQG
             </Typography>
-            <MenuList sx={{ display: { sm: "none", md: "flex" } }}>
+            <MenuList sx={{ display: { xs: "none", md: "flex" } }}>
               {menu.map((item) => (
                 <MenuItem key={item.to} disablePadding>
                   <MenuLink component={NavLink} to={item.to}>
@@ -124,7 +124,7 @@ export function Header() {
               aria-label="open drawer"
               edge="start"
               onClick={handleDrawerToggle}
-              sx={{ mr: 2, display: { sm: "none" } }}
+              sx={{ mr: 2, display: { md: "none" } }}
             >
               <Menu />
             </IconButton>

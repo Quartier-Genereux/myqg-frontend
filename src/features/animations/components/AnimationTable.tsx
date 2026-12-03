@@ -7,13 +7,14 @@ import TableRow from "@mui/material/TableRow";
 import type { AnimationI } from "../schemas/Animation";
 import { LocalDate } from "../../common/components/LocalDate";
 import { LocalTime } from "../../common/components/LocalTime";
-import { Stack } from "@mui/material";
+import { Alert, Stack } from "@mui/material";
 
 interface Props {
   animations: AnimationI[];
 }
 
 export function AnimationTable({ animations }: Props) {
+  if (animations.length === 0) return <Alert severity="info">Aucune animation</Alert>;
   return (
     <TableContainer>
       <Table aria-label="Tableau des animations" size="small">

@@ -43,10 +43,6 @@ export function CreateAnimation() {
     setPayload({
       ...payload,
       startTime,
-      endTime:
-        startTime >= payload.endTime
-          ? startTime.add(2, "hours")
-          : payload.endTime,
     });
   };
   const setEndTime = (value: PickerValue) => {
@@ -54,10 +50,6 @@ export function CreateAnimation() {
     setPayload({
       ...payload,
       endTime,
-      startTime:
-        endTime <= payload.startTime
-          ? endTime.add(-2, "hours")
-          : payload.startTime,
     });
   };
   console.log(categoriesAreLoading, categories);

@@ -1,4 +1,4 @@
-import { Fragment } from "react";
+import { Fragment, useState } from "react";
 
 import Button from "@mui/material/Button";
 import Container from "@mui/material/Container";
@@ -19,10 +19,17 @@ import { userHasRole } from "../features/auth/schemas/userHasRole";
 import { useAuth } from "../features/auth/AuthContext";
 import type { RoleI } from "../features/auth/schemas/User";
 import { LocalDate } from "../features/common/components/LocalDate";
+import type { PaginationI } from "../features/common/shemas/Pagination";
+import Pagination from "@mui/material/Pagination";
+import Skeleton from "@mui/material/Skeleton";
 
 export function Planning() {
   const { user } = useAuth();
-  const { data } = useUpcomingShifts();
+  const [pagination, setPagination] = useState<PaginationI>({
+    pageSize: 25,
+    page: 1,
+  });
+  const { data } = useUpcomingShifts(pagination);
   const shiftPerDay =
     data?.data.reduce(
       (acc: Record<string, ShiftI[]>, shift: ShiftI) => {
@@ -53,49 +60,62 @@ export function Planning() {
       }) ?? [];
   return (
     <Container sx={{ marginTop: 2 }}>
-      <Stack
-        sx={{
-          flexDirection: "row",
-          alignItems: "center",
-          justifyContent: "space-between",
-        }}
-      >
-        <Typography variant="h2">Créneaux bénévoles</Typography>
-        {user && userHasRole(user, "Capitainerie") && (
-          <Link
-            href="/shift/create"
-            component={Button}
-            startIcon={<Plus size={20} />}
-          >
-            Ajouter
-          </Link>
+      <Stack sx={{ gap: 4 }}>
+        <Stack
+          sx={{
+            flexDirection: "row",
+            alignItems: "center",
+            justifyContent: "space-between",
+          }}
+        >
+          <Typography variant="h2">Créneaux bénévoles</Typography>
+          {user && userHasRole(user, "Capitainerie") && (
+            <Link
+              href="/shift/create"
+              component={Button}
+              startIcon={<Plus size={20} />}
+            >
+              Ajouter
+            </Link>
+          )}
+        </Stack>
+        <TableContainer>
+          <Table aria-label="Tableau des créneaux bénévoles" size="small">
+            <TableBody>
+              {days.map((day) => (
+                <Fragment key={day}>
+                  <TableRow>
+                    <TableCell colSpan={3 + roles.length}>
+                      <Typography variant="h4">
+                        <LocalDate date={new Date(day)} />
+                      </Typography>
+                    </TableCell>
+                  </TableRow>
+
+                  {shiftPerDay[day].map((shift) => (
+                    <ShiftRow
+                      shift={shift}
+                      roles={roles}
+                      key={shift.documentId}
+                    />
+                  ))}
+                </Fragment>
+              ))}
+            </TableBody>
+          </Table>
+        </TableContainer>
+
+        {data ? (
+          <Pagination
+            count={data.meta.pagination.pageCount}
+            page={data.meta.pagination.page}
+            onChange={(_event, page) => setPagination({ ...pagination, page })}
+            sx={{ justifyContent: "center" }}
+          />
+        ) : (
+          <Skeleton variant="rounded" height={32} />
         )}
       </Stack>
-      <TableContainer>
-        <Table aria-label="Tableau des créneaux bénévoles" size="small">
-          <TableBody>
-            {days.map((day) => (
-              <Fragment key={day}>
-                <TableRow>
-                  <TableCell colSpan={3 + roles.length}>
-                    <Typography variant="h4">
-                      <LocalDate date={new Date(day)} />
-                    </Typography>
-                  </TableCell>
-                </TableRow>
-
-                {shiftPerDay[day].map((shift) => (
-                  <ShiftRow
-                    shift={shift}
-                    roles={roles}
-                    key={shift.documentId}
-                  />
-                ))}
-              </Fragment>
-            ))}
-          </TableBody>
-        </Table>
-      </TableContainer>
     </Container>
   );
 }

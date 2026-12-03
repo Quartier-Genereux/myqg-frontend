@@ -11,12 +11,15 @@ import dayjs from "dayjs";
 import { useUserRoles } from "../../auth/hooks/useUserRoles";
 import type { CreateShiftI } from "../schemas/Shift";
 import type { PickerValue } from "@mui/x-date-pickers/internals";
-import { createShift } from "../api/createShift";
 import { CreateRequirement } from "../../volunteer-requirements/components/CreateRequirement";
+import { useCreateShift } from "../hooks/useCreateShift";
+import { useNavigate } from "react-router";
 
 const today = dayjs();
 
 export function CreateShift() {
+  const createShift = useCreateShift();
+  const navigate = useNavigate();
   const { data: userRoles } = useUserRoles();
   const [payload, setPayload] = useState<CreateShiftI>({
     date: dayjs(),
@@ -34,19 +37,16 @@ export function CreateShift() {
     }
   }, [userRoles]);
 
-  const onSubmit = (event: SubmitEvent) => {
+  const onSubmit = async (event: SubmitEvent) => {
     event.preventDefault();
-    createShift(payload);
+    await createShift(payload);
+    navigate("/planning");
   };
   const setStartTime = (value: PickerValue) => {
     const startTime = dayjs(value);
     setPayload({
       ...payload,
       startTime,
-      endTime:
-        startTime >= payload.endTime
-          ? startTime.add(2, "hours")
-          : payload.endTime,
     });
   };
   const setEndTime = (value: PickerValue) => {
@@ -54,10 +54,6 @@ export function CreateShift() {
     setPayload({
       ...payload,
       endTime,
-      startTime:
-        endTime <= payload.startTime
-          ? endTime.add(-2, "hours")
-          : payload.startTime,
     });
   };
   return (
@@ -137,7 +133,9 @@ export function CreateShift() {
           />
         ))}
 
-        <Button type="submit">Créer le créneau</Button>
+        <Button type="submit" variant="contained" sx={{ marginY: 3 }}>
+          Créer le créneau
+        </Button>
       </Stack>
     </Container>
   );

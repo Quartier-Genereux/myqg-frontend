@@ -32,7 +32,7 @@ export function Animations() {
             justifyContent: "space-between",
           }}
         >
-          <Typography variant="h2">Créneaux bénévoles</Typography>
+          <Typography variant="h2">Animations</Typography>
           {user && userHasRole(user, "Animation") && (
             <Link
               href="/animations/create"

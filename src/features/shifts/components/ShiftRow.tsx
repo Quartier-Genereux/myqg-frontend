@@ -3,9 +3,11 @@ import TableCell from "@mui/material/TableCell";
 import TableRow from "@mui/material/TableRow";
 import Typography from "@mui/material/Typography";
 
-import type { RoleI, ShiftI } from "../schemas/Shift";
+import type { ShiftI } from "../schemas/Shift";
 import { GraduationCap, UserRound, type LucideIcon } from "lucide-react";
 import { ShiftRoleCell } from "./ShiftRoleCell";
+import type { RoleI } from "../../auth/schemas/User";
+import { LocalTime } from "../../common/components/LocalTime";
 
 interface Props {
   shift: ShiftI;
@@ -52,18 +54,10 @@ export function ShiftRow({ shift, roles }: Props) {
       <TableCell align="left">
         <Stack>
           <Typography>
-            {shift.startTime.toLocaleTimeString("fr-FR", {
-              hour: "2-digit",
-              minute: "2-digit",
-              timeZone: "UTC",
-            })}
+            <LocalTime date={shift.startTime} />
           </Typography>
           <Typography>
-            {shift.endTime.toLocaleTimeString("fr-FR", {
-              hour: "2-digit",
-              minute: "2-digit",
-              timeZone: "UTC",
-            })}
+            <LocalTime date={shift.endTime} />
           </Typography>
         </Stack>
       </TableCell>

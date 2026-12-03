@@ -12,11 +12,13 @@ import TableRow from "@mui/material/TableRow";
 import Typography from "@mui/material/Typography";
 
 import { useUpcomingShifts } from "../features/shifts/hooks/useShifts";
-import type { RoleI, ShiftI } from "../features/shifts/schemas/Shift";
+import type { ShiftI } from "../features/shifts/schemas/Shift";
 import { ShiftRow } from "../features/shifts/components/ShiftRow";
 import { Plus } from "lucide-react";
 import { userHasRole } from "../features/auth/schemas/userHasRole";
 import { useAuth } from "../features/auth/AuthContext";
+import type { RoleI } from "../features/auth/schemas/User";
+import { LocalDate } from "../features/common/components/LocalDate";
 
 export function Planning() {
   const { user } = useAuth();
@@ -60,7 +62,11 @@ export function Planning() {
       >
         <Typography variant="h2">Créneaux bénévoles</Typography>
         {user && userHasRole(user, "Capitainerie") && (
-          <Link href="/shift/create" component={Button} startIcon={<Plus />}>
+          <Link
+            href="/shift/create"
+            component={Button}
+            startIcon={<Plus size={20} />}
+          >
             Ajouter
           </Link>
         )}
@@ -73,11 +79,7 @@ export function Planning() {
                 <TableRow>
                   <TableCell colSpan={3 + roles.length}>
                     <Typography variant="h4">
-                      {new Date(day).toLocaleDateString("fr-FR", {
-                        weekday: "long",
-                        day: "2-digit",
-                        month: "long",
-                      })}
+                      <LocalDate date={new Date(day)} />
                     </Typography>
                   </TableCell>
                 </TableRow>

@@ -6,6 +6,7 @@ import TextField from "@mui/material/TextField";
 import { useState, type SubmitEvent } from "react";
 import { useAuth } from "../features/auth/AuthContext";
 import { useNavigate } from "react-router";
+import { Link } from "@mui/material";
 
 export function Login() {
   const { login } = useAuth();
@@ -47,6 +48,7 @@ export function Login() {
         <Button type="submit" fullWidth variant="contained">
           Connexion
         </Button>
+        <Link href="/reset-password">Mot de passe oublié ?</Link>
       </Stack>
     </Container>
   );

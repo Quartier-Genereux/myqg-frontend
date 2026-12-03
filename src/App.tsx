@@ -36,6 +36,11 @@ const Planning = lazy(() =>
     default: module.Planning,
   })),
 );
+const AnimationCreation = lazy(() =>
+  import("./routes/AnimationCreation").then((module) => ({
+    default: module.AnimationCreation,
+  })),
+);
 const Animations = lazy(() =>
   import("./routes/Animations").then((module) => ({
     default: module.Animations,
@@ -92,6 +97,13 @@ const theme = createTheme({
         LinkComponent: LinkBehavior,
       },
     },
+    MuiPagination: {
+      styleOverrides: {
+        ul: {
+          justifyContent: "center",
+        },
+      },
+    },
   },
 });
 
@@ -119,7 +131,12 @@ function App() {
                     >
                       <Route path="create" element={<ShiftCreation />} />
                     </Route>
-                    <Route path="animations" element={<Animations />} />
+                    <Route path="animations">
+                      <Route element={<AuthorizationGuard role="Animation" />}>
+                        <Route path="create" element={<AnimationCreation />} />
+                      </Route>
+                      <Route index element={<Animations />} />
+                    </Route>
                     <Route path="planning" element={<Planning />} />
                     <Route index element={<Home />} />
                   </Route>

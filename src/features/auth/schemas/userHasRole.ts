@@ -1,5 +1,4 @@
-import type { RoleI } from "../../shifts/schemas/Shift";
-import type { UserWithVolunteerI } from "./User";
+import type { RoleI, UserWithVolunteerI } from "./User";
 
 export function userHasRole(
   user: UserWithVolunteerI,

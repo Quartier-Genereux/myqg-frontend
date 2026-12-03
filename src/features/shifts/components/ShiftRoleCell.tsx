@@ -7,11 +7,12 @@ import { styled } from "@mui/material/styles";
 import TableCell from "@mui/material/TableCell";
 import Typography from "@mui/material/Typography";
 
-import type { RoleI, ShiftI } from "../schemas/Shift";
+import type { ShiftI } from "../schemas/Shift";
 import { GraduationCap, UserRound, X } from "lucide-react";
 import { useRegisterToShift } from "../hooks/useRegisterToShift";
 import { useCancelRegistrationToShift } from "../hooks/useCancelRegistrationToShift";
 import { useAuth } from "../../auth/AuthContext";
+import type { RoleI } from "../../auth/schemas/User";
 
 const iconByName: Record<string, ReactNode> = {
   GO: <GraduationCap />,

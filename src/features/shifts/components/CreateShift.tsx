@@ -1,21 +1,18 @@
 import Button from "@mui/material/Button";
 import Container from "@mui/material/Container";
-import FormControl from "@mui/material/FormControl";
-import InputLabel from "@mui/material/InputLabel";
-import MenuItem from "@mui/material/MenuItem";
-import Select from "@mui/material/Select";
 import Stack from "@mui/material/Stack";
-import TextField from "@mui/material/TextField";
+import Typography from "@mui/material/Typography";
+
 import { TimePicker } from "@mui/x-date-pickers";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
+
 import { useEffect, useState, type SubmitEvent } from "react";
 import dayjs from "dayjs";
 import { useUserRoles } from "../../auth/hooks/useUserRoles";
 import type { CreateShiftI } from "../schemas/Shift";
 import type { PickerValue } from "@mui/x-date-pickers/internals";
 import { createShift } from "../api/createShift";
-import { IconButton, Typography } from "@mui/material";
-import { Trash } from "lucide-react";
+import { CreateRequirement } from "../../volunteer-requirements/components/CreateRequirement";
 
 const today = dayjs();
 
@@ -117,93 +114,27 @@ export function CreateShift() {
           </Button>
         </Stack>
         {payload.requirements.map((requirement, index) => (
-          <Stack sx={{ gap: 2, flexDirection: "row" }} key={index}>
-            <FormControl sx={{ flex: 1, minWidth: 100 }}>
-              <InputLabel>Rôle</InputLabel>
-              <Select
-                label="Rôle"
-                fullWidth
-                variant="standard"
-                value={requirement.role.documentId}
-                onChange={(event) => {
-                  const newRole =
-                    typeof event.target.value === "string"
-                      ? userRoles?.data.find(
-                          (r) => r.documentId === event.target.value,
-                        )
-                      : event.target.value;
-                  if (!newRole) return;
-                  const newRequirements = [...payload.requirements];
-                  newRequirements.splice(index, 1, {
-                    ...requirement,
-                    role: newRole,
-                  });
-                  setPayload({
-                    ...payload,
-                    requirements: newRequirements,
-                  });
-                }}
-              >
-                {userRoles?.data.map((userRole) => (
-                  <MenuItem value={userRole.documentId}>
-                    {userRole.name}
-                  </MenuItem>
-                ))}
-              </Select>
-            </FormControl>
-            <TextField
-              label={`Nombre minimum de GO`}
-              variant="standard"
-              type="number"
-              required
-              value={requirement.minVolunteers}
-              onChange={(event) => {
-                const newRequirements = [...payload.requirements];
-                newRequirements.splice(index, 1, {
-                  ...requirement,
-                  minVolunteers: parseInt(event.currentTarget.value),
-                });
-                setPayload({
-                  ...payload,
-                  requirements: newRequirements,
-                });
-              }}
-            />
-            <TextField
-              label={`Nombre maximum de GO`}
-              variant="standard"
-              type="number"
-              value={requirement.maxVolunteers ?? null}
-              onChange={(event) => {
-                const newRequirements = [...payload.requirements];
-                const maxVolunteers = parseInt(event.currentTarget.value);
-                newRequirements.splice(index, 1, {
-                  ...requirement,
-                  maxVolunteers:
-                    isNaN(maxVolunteers) || maxVolunteers <= 0
-                      ? undefined
-                      : maxVolunteers,
-                });
-                setPayload({
-                  ...payload,
-                  requirements: newRequirements,
-                });
-              }}
-            />
-            <IconButton
-              onClick={() => {
-                setPayload({
-                  ...payload,
-                  requirements: [
-                    ...payload.requirements.slice(0, index),
-                    ...payload.requirements.slice(index + 1),
-                  ],
-                });
-              }}
-            >
-              <Trash />
-            </IconButton>
-          </Stack>
+          <CreateRequirement
+            requirement={requirement}
+            onChange={(newRequiment) => {
+              const newRequirements = [...payload.requirements];
+              newRequirements.splice(index, 1, newRequiment);
+              setPayload({
+                ...payload,
+                requirements: newRequirements,
+              });
+            }}
+            onDelete={() => {
+              setPayload({
+                ...payload,
+                requirements: [
+                  ...payload.requirements.slice(0, index),
+                  ...payload.requirements.slice(index + 1),
+                ],
+              });
+            }}
+            key={index}
+          />
         ))}
 
         <Button type="submit">Créer le créneau</Button>

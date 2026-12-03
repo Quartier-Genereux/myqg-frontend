@@ -48,7 +48,7 @@ export function AuthProvider({ children }: Props) {
       }
 
       try {
-        const currentUser = await getMe(token);
+        const currentUser = await getMe();
         setUser(currentUser);
       } catch {
         sessionStorage.removeItem(TOKEN_KEY);

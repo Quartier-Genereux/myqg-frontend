@@ -51,3 +51,4 @@ export const RoleResponseSchema = ApiResponseSchema(RoleSchema);
 export type LoginResponse = z.infer<typeof LoginResponseSchema>;
 export type UserWithVolunteerI = z.infer<typeof UserWithVolunteerSchema>;
 export type RoleResponse = z.infer<typeof RoleResponseSchema>;
+export type RoleI = z.infer<typeof RoleSchema>;

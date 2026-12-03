@@ -15,6 +15,7 @@ import dayjs from "dayjs";
 import updateLocale from "dayjs/plugin/updateLocale";
 import { LinkBehavior } from "./components/LinkBehavior";
 import { lazy, Suspense } from "react";
+import { Loader } from "./components/Loader";
 
 const Login = lazy(() =>
   import("./routes/Login").then((module) => ({
@@ -109,15 +110,13 @@ const theme = createTheme({
 
 const queryClient = new QueryClient();
 
-const Loading = () => <div>Chargement...</div>;
-
 function App() {
   return (
     <ThemeProvider theme={theme}>
       <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale="fr-FR">
         <QueryClientProvider client={queryClient}>
           <AuthProvider>
-            <Suspense fallback={<Loading />}>
+            <Suspense fallback={<Loader />}>
               <Routes>
                 <Route element={<AuthLayout />}>
                   <Route path="login" element={<Login />} />

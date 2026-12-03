@@ -79,8 +79,8 @@ export function Header() {
         {authonrizedMenu.map((item) => (
           <ListItem key={item.to} disablePadding>
             <ListItemButton
-              component="a"
-              href={item.to}
+              component={NavLink}
+              to={item.to}
               sx={{ textAlign: "left" }}
             >
               <ListItemIcon>{item.icon}</ListItemIcon>

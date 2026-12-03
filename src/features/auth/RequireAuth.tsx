@@ -1,12 +1,13 @@
 import { Navigate, Outlet, useLocation } from "react-router";
 import { useAuth } from "./AuthContext";
+import { Loader } from "../../components/Loader";
 
 export function RequireAuth() {
   const { isAuthenticated, isLoading } = useAuth();
   const location = useLocation();
 
   if (isLoading) {
-    return <div>Chargement...</div>;
+    return <Loader />;
   }
 
   if (!isAuthenticated) {

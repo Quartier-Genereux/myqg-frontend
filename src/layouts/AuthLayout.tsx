@@ -7,12 +7,14 @@ import Stack from "@mui/material/Stack";
 
 import { ShieldLock } from "lucide-react";
 import backgroundImage from "../assets/auth-background.webp?url";
+import { Loader } from "../components/Loader";
+import { Suspense } from "react";
 
 export function AuthLayout() {
   return (
     <Grid container>
       <Grid
-        size={{ xs: 0, sm: 4, md: 7, lg: 9}}
+        size={{ xs: 0, sm: 4, md: 7, lg: 9 }}
         sx={{
           backgroundImage: `url(${backgroundImage})`,
           backgroundRepeat: "no-repeat",
@@ -42,7 +44,9 @@ export function AuthLayout() {
           <Avatar sx={{ m: 1, bgcolor: "primary.main" }}>
             <ShieldLock />
           </Avatar>
-          <Outlet />
+          <Suspense fallback={<Loader />}>
+            <Outlet />
+          </Suspense>
         </Stack>
       </Grid>
     </Grid>

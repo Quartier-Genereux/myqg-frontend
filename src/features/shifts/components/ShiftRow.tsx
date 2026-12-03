@@ -41,7 +41,10 @@ export function ShiftRow({ shift, roles }: Props) {
               !requirement ||
               registeredVolunteers.length >= requirement.minVolunteers;
             return (
-              <Typography color={shiftHasMinRequirements ? "success" : "error"}>
+              <Typography
+                key={role.documentId}
+                color={shiftHasMinRequirements ? "success" : "error"}
+              >
                 <Icon />
               </Typography>
             );

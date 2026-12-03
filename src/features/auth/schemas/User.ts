@@ -46,9 +46,14 @@ export const LoginResponseSchema = z.object({
   user: UserWithVolunteerSchema,
 });
 
+export const RefreshTokenResponseSchema = z.object({
+  jwt: z.string().brand<"AuthToken">(),
+});
+
 export const RoleResponseSchema = ApiResponseSchema(RoleSchema);
 
 export type LoginResponse = z.infer<typeof LoginResponseSchema>;
+export type RefreshTokenResponse = z.infer<typeof RefreshTokenResponseSchema>;
 export type UserWithVolunteerI = z.infer<typeof UserWithVolunteerSchema>;
 export type RoleResponse = z.infer<typeof RoleResponseSchema>;
 export type RoleI = z.infer<typeof RoleSchema>;

@@ -25,7 +25,7 @@ export function AuthProvider({ children }: Props) {
     setUnauthorizedHandler(async () => {
       try {
         const response = await refreshToken();
-        handleAuthResponse(response);
+        sessionStorage.setItem(TOKEN_KEY, response.jwt);
       } catch (e) {
         setUser(null);
         throw e;

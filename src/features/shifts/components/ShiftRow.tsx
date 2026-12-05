@@ -69,9 +69,15 @@ export function ShiftRow({ shift, roles, disableRegistration }: Props) {
         </Stack>
       </TableCell>
       {!disableRegistration &&
-        roles.map((role) => (
-          <ShiftRoleCell key={role.documentId} role={role} shift={shift} />
-        ))}
+        roles.map((role) =>
+          shift.requirements.some(
+            (requirement) => requirement.role.documentId === role.documentId,
+          ) ? (
+            <ShiftRoleCell key={role.documentId} role={role} shift={shift} />
+          ) : (
+            <TableCell />
+          ),
+        )}
     </TableRow>
   );
 }

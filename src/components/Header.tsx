@@ -11,7 +11,13 @@ import ListItemIcon from "@mui/material/ListItemIcon";
 import ListItemText from "@mui/material/ListItemText";
 import Toolbar from "@mui/material/Toolbar";
 import Typography from "@mui/material/Typography";
-import { CalendarDays, LogOut, Menu, PartyPopper } from "lucide-react";
+import {
+  CalendarDays,
+  KeyRound,
+  LogOut,
+  Menu,
+  PartyPopper,
+} from "lucide-react";
 import { useState } from "react";
 import { useAuth } from "../features/auth/AuthContext";
 import { styled } from "@mui/material/styles";
@@ -22,13 +28,19 @@ const menu = [
     label: "Planning",
     to: "/planning",
     icon: <CalendarDays />,
-    authorizedRoles: new Set(["BG", "GO"]),
+    authorizedRoles: new Set(["BG", "GO", "Animation"]),
   },
   {
     label: "Animations",
     to: "/animations",
     icon: <PartyPopper />,
-    authorizedRoles: new Set(["BG", "GO"]),
+    authorizedRoles: new Set(["BG", "GO", "Animation"]),
+  },
+  {
+    label: "Codes",
+    to: "/codes",
+    icon: <KeyRound />,
+    authorizedRoles: new Set(["GO", "Codes"]),
   },
 ];
 
@@ -122,9 +134,9 @@ export function Header() {
             <IconButton
               color="inherit"
               aria-label="open drawer"
-              edge="start"
+              edge="end"
               onClick={handleDrawerToggle}
-              sx={{ mr: 2, display: { md: "none" } }}
+              sx={{ display: { md: "none" } }}
             >
               <Menu />
             </IconButton>

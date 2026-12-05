@@ -12,7 +12,7 @@ import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { AuthorizationGuard } from "./features/auth/components/AuthorizationGuard";
 
 import dayjs from "dayjs";
-import 'dayjs/locale/fr';
+import "dayjs/locale/fr";
 import updateLocale from "dayjs/plugin/updateLocale";
 import { LinkBehavior } from "./components/LinkBehavior";
 import { lazy, Suspense } from "react";
@@ -46,6 +46,21 @@ const AnimationCreation = lazy(() =>
 const Animations = lazy(() =>
   import("./routes/Animations").then((module) => ({
     default: module.Animations,
+  })),
+);
+const CodeEdition = lazy(() =>
+  import("./routes/CodeEdition").then((module) => ({
+    default: module.CodeEdition,
+  })),
+);
+const CodeCreation = lazy(() =>
+  import("./routes/CodeCreation").then((module) => ({
+    default: module.CodeCreation,
+  })),
+);
+const Codes = lazy(() =>
+  import("./routes/Codes").then((module) => ({
+    default: module.Codes,
   })),
 );
 const Home = lazy(() =>
@@ -131,13 +146,27 @@ function App() {
                     >
                       <Route path="create" element={<ShiftCreation />} />
                     </Route>
+
                     <Route path="animations">
                       <Route element={<AuthorizationGuard role="Animation" />}>
                         <Route path="create" element={<AnimationCreation />} />
                       </Route>
                       <Route index element={<Animations />} />
                     </Route>
+
                     <Route path="planning" element={<Planning />} />
+
+                    <Route
+                      path="codes"
+                      element={<AuthorizationGuard role="GO" />}
+                    >
+                      <Route element={<AuthorizationGuard role="Codes" />}>
+                        <Route path=":codeId" element={<CodeEdition />} />
+                        <Route path="create" element={<CodeCreation />} />
+                      </Route>
+                      <Route index element={<Codes />} />
+                    </Route>
+
                     <Route index element={<Home />} />
                   </Route>
                 </Route>

@@ -17,13 +17,20 @@ export const apiClient = {
     return request(path, {
       method: "POST",
       body: JSON.stringify(body),
-      credentials: 'include',
+      credentials: "include",
     });
   },
 
   async put(path: string, body?: unknown) {
     return request(path, {
       method: "PUT",
+      body: JSON.stringify(body),
+    });
+  },
+
+  async patch(path: string, body?: unknown) {
+    return request(path, {
+      method: "PATCH",
       body: JSON.stringify(body),
     });
   },

@@ -1,5 +1,5 @@
 import z from "zod";
-import { ApiResponseSchema } from "../../common/shemas/ApiPaginatedResponse";
+import { ApiPaginatedResponseSchema } from "../../common/shemas/ApiPaginatedResponse";
 
 export const UserSchema = z.object({
   id: z.number(),
@@ -50,7 +50,7 @@ export const RefreshTokenResponseSchema = z.object({
   jwt: z.string().brand<"AuthToken">(),
 });
 
-export const RoleResponseSchema = ApiResponseSchema(RoleSchema);
+export const RoleResponseSchema = ApiPaginatedResponseSchema(RoleSchema);
 
 export type LoginResponse = z.infer<typeof LoginResponseSchema>;
 export type RefreshTokenResponse = z.infer<typeof RefreshTokenResponseSchema>;

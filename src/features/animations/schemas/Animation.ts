@@ -1,6 +1,6 @@
 import z from "zod";
 import type { Dayjs } from "dayjs";
-import { ApiResponseSchema } from "../../common/shemas/ApiPaginatedResponse";
+import { ApiPaginatedResponseSchema, ApiResponseSchema } from "../../common/shemas/ApiPaginatedResponse";
 import type { CreateRequirementI } from "../../volunteer-requirements/schemas/CreateRequirement";
 
 const AnimationCategorySchema = z.object({
@@ -9,7 +9,7 @@ const AnimationCategorySchema = z.object({
   name: z.string().nullable().optional(),
   type: z.enum(["public", "private", "internal", "external"]),
 });
-export const AnimationCategoryResponseSchema = ApiResponseSchema(
+export const AnimationCategoryResponseSchema = ApiPaginatedResponseSchema(
   AnimationCategorySchema,
 );
 export type AnimationCategoryResponse = z.infer<
@@ -40,7 +40,8 @@ const AnimationSchema = z.object({
   endTime: z.coerce.date(),
 });
 
-export const AnimationResponseSchema = ApiResponseSchema(AnimationSchema);
+export const AnimationResponseSchema = ApiPaginatedResponseSchema(AnimationSchema);
+export const CreateAnimationResponseSchema = ApiResponseSchema(AnimationSchema);
 
 export type AnimationI = z.infer<typeof AnimationSchema>;
 export type AnimationResponse = z.infer<typeof AnimationResponseSchema>;

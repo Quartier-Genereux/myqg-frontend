@@ -12,6 +12,7 @@ import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { AuthorizationGuard } from "./features/auth/components/AuthorizationGuard";
 
 import dayjs from "dayjs";
+import 'dayjs/locale/fr';
 import updateLocale from "dayjs/plugin/updateLocale";
 import { LinkBehavior } from "./components/LinkBehavior";
 import { lazy, Suspense } from "react";
@@ -113,7 +114,7 @@ const queryClient = new QueryClient();
 function App() {
   return (
     <ThemeProvider theme={theme}>
-      <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale="fr-FR">
+      <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale="fr">
         <QueryClientProvider client={queryClient}>
           <AuthProvider>
             <Suspense fallback={<Loader />}>

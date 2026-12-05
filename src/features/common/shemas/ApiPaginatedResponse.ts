@@ -13,6 +13,12 @@ export const ResponseMetaSchema = z.object({
 
 export const ApiResponseSchema = <T extends z.ZodType>(schema: T) =>
   z.object({
+    data: schema,
+    meta: z.object(),
+  });
+
+export const ApiPaginatedResponseSchema = <T extends z.ZodType>(schema: T) =>
+  z.object({
     data: z.array(schema),
     meta: ResponseMetaSchema,
   });

@@ -12,6 +12,7 @@ import { LocalTime } from "../../common/components/LocalTime";
 interface Props {
   shift: ShiftI;
   roles: RoleI[];
+  disableRegistration?: boolean;
 }
 
 const iconPerRole: Record<string, LucideIcon> = {
@@ -19,40 +20,43 @@ const iconPerRole: Record<string, LucideIcon> = {
   GO: GraduationCap,
 };
 
-export function ShiftRow({ shift, roles }: Props) {
+export function ShiftRow({ shift, roles, disableRegistration }: Props) {
   return (
     <TableRow sx={{ "&:last-child td, &:last-child th": { border: 0 } }}>
-      <TableCell width={24}>
-        <Stack sx={{ gap: 0, justifyContent: "center" }}>
-          {roles.map((role) => {
-            const Icon = iconPerRole[role.name];
-            if (!Icon) return null;
+      {!disableRegistration && (
+        <TableCell width={24}>
+          <Stack sx={{ gap: 0, justifyContent: "center" }}>
+            {roles.map((role) => {
+              const Icon = iconPerRole[role.name];
+              if (!Icon) return null;
 
-            const requirement = shift.requirements.find(
-              (requirement) => requirement.role.documentId === role.documentId,
-            );
+              const requirement = shift.requirements.find(
+                (requirement) =>
+                  requirement.role.documentId === role.documentId,
+              );
 
-            const registeredVolunteers = shift.shift_registrations.filter(
-              (registration) =>
-                registration.role.documentId === role.documentId &&
-                registration.registrationStatus === "confirmed",
-            );
-            const shiftHasMinRequirements =
-              !requirement ||
-              registeredVolunteers.length >= requirement.minVolunteers;
-            return (
-              <Typography
-                key={role.documentId}
-                color={shiftHasMinRequirements ? "success" : "error"}
-              >
-                <Icon />
-              </Typography>
-            );
-          })}
-        </Stack>
-      </TableCell>
+              const registeredVolunteers = shift.shift_registrations.filter(
+                (registration) =>
+                  registration.role.documentId === role.documentId &&
+                  registration.registrationStatus === "confirmed",
+              );
+              const shiftHasMinRequirements =
+                !requirement ||
+                registeredVolunteers.length >= requirement.minVolunteers;
+              return (
+                <Typography
+                  key={role.documentId}
+                  color={shiftHasMinRequirements ? "success" : "error"}
+                >
+                  <Icon />
+                </Typography>
+              );
+            })}
+          </Stack>
+        </TableCell>
+      )}
       <TableCell component="th" scope="row">
-        Service
+        {shift.label ?? "Service"}
       </TableCell>
       <TableCell align="left">
         <Stack>
@@ -64,9 +68,10 @@ export function ShiftRow({ shift, roles }: Props) {
           </Typography>
         </Stack>
       </TableCell>
-      {roles.map((role) => (
-        <ShiftRoleCell key={role.documentId} role={role} shift={shift} />
-      ))}
+      {!disableRegistration &&
+        roles.map((role) => (
+          <ShiftRoleCell key={role.documentId} role={role} shift={shift} />
+        ))}
     </TableRow>
   );
 }

@@ -6,8 +6,9 @@ export function useCreateAnimation() {
   const queryClient = useQueryClient();
   return useCallback(
     async (...args: Parameters<typeof createAnimation>) => {
-      await createAnimation(...args);
+      const result = await createAnimation(...args);
       await queryClient.invalidateQueries({ queryKey: ["animations"] });
+      return result;
     },
     [queryClient],
   );

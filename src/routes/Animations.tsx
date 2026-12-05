@@ -1,5 +1,4 @@
 import Button from "@mui/material/Button";
-import Container from "@mui/material/Container";
 import Link from "@mui/material/Link";
 import Pagination from "@mui/material/Pagination";
 import Skeleton from "@mui/material/Skeleton";
@@ -23,46 +22,44 @@ export function Animations() {
   });
   const { data } = useAnimations(pagination);
   return (
-    <Container sx={{ marginTop: 2 }}>
-      <Stack sx={{ gap: 4 }}>
-        <Stack
-          sx={{
-            flexDirection: "row",
-            alignItems: "center",
-            justifyContent: "space-between",
-          }}
-        >
-          <Typography variant="h2">Animations</Typography>
-          {user && userHasRole(user, "Animation") && (
-            <Link
-              href="/animations/create"
-              component={Button}
-              startIcon={<Plus size={20} />}
-            >
-              Ajouter
-            </Link>
-          )}
-        </Stack>
-        {data ? (
-          <AnimationTable animations={data.data} />
-        ) : (
-          <Stack sx={{ gap: 0.125 }}>
-            {Array.from({ length: 10 }).map((_value, index) => (
-              <Skeleton variant="rounded" height={32} key={index} />
-            ))}
-          </Stack>
-        )}
-        {data ? (
-          <Pagination
-            count={data.meta.pagination.pageCount}
-            page={data.meta.pagination.page}
-            onChange={(_event, page) => setPagination({ ...pagination, page })}
-            sx={{ justifyContent: "center" }}
-          />
-        ) : (
-          <Skeleton variant="rounded" height={32} />
+    <>
+      <Stack
+        sx={{
+          flexDirection: "row",
+          alignItems: "center",
+          justifyContent: "space-between",
+        }}
+      >
+        <Typography variant="h2">Animations</Typography>
+        {user && userHasRole(user, "Animation") && (
+          <Link
+            href="/animations/create"
+            component={Button}
+            startIcon={<Plus size={20} />}
+          >
+            Ajouter
+          </Link>
         )}
       </Stack>
-    </Container>
+      {data ? (
+        <AnimationTable animations={data.data} />
+      ) : (
+        <Stack sx={{ gap: 0.125 }}>
+          {Array.from({ length: 10 }).map((_value, index) => (
+            <Skeleton variant="rounded" height={32} key={index} />
+          ))}
+        </Stack>
+      )}
+      {data ? (
+        <Pagination
+          count={data.meta.pagination.pageCount}
+          page={data.meta.pagination.page}
+          onChange={(_event, page) => setPagination({ ...pagination, page })}
+          sx={{ justifyContent: "center" }}
+        />
+      ) : (
+        <Skeleton variant="rounded" height={32} />
+      )}
+    </>
   );
 }

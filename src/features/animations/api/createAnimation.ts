@@ -1,8 +1,20 @@
+import qs from "qs";
 import { apiClient } from "../../../apiClient";
-import { type CreateAnimationI } from "../schemas/Animation";
+import {
+  CreateAnimationResponseSchema,
+  type AnimationI,
+  type CreateAnimationI,
+} from "../schemas/Animation";
 
-export async function createAnimation(payload: CreateAnimationI): Promise<unknown> {
-  const response = await apiClient.post(`/animations`, {
+export async function createAnimation(
+  payload: CreateAnimationI,
+): Promise<AnimationI> {
+  const query = qs.stringify({
+    populate: {
+      category: true,
+    },
+  });
+  const response = await apiClient.post(`/animations?${query}`, {
     status: "published",
     data: {
       title: payload.title,
@@ -12,5 +24,11 @@ export async function createAnimation(payload: CreateAnimationI): Promise<unknow
       requirements: payload.requirements,
     },
   });
-  return response;
+
+  const parseResult = CreateAnimationResponseSchema.safeParse(response);
+  if (!parseResult.success) {
+    console.log(parseResult.error);
+    throw parseResult.error;
+  }
+  return parseResult.data.data;
 }

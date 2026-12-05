@@ -4,7 +4,10 @@ import {
   UserSchema,
   VolunteerSchema,
 } from "../../auth/schemas/User";
-import { ApiResponseSchema } from "../../common/shemas/ApiPaginatedResponse";
+import {
+  ApiPaginatedResponseSchema,
+  ApiResponseSchema,
+} from "../../common/shemas/ApiPaginatedResponse";
 import type { Dayjs } from "dayjs";
 import type { CreateRequirementI } from "../../volunteer-requirements/schemas/CreateRequirement";
 import { VolunteerRequirementSchema } from "../../volunteer-requirements/schemas/VolunteerRequirement";
@@ -30,6 +33,7 @@ const ShiftRegistration = z.object({
 });
 
 export interface CreateShiftI {
+  label: string;
   date: Dayjs;
   startTime: Dayjs;
   endTime: Dayjs;
@@ -39,6 +43,7 @@ export interface CreateShiftI {
 const ShiftSchema = z.object({
   id: z.number(),
   documentId: z.string(),
+  label: z.string().nullable().optional(),
   startTime: z.coerce.date(),
   endTime: z.coerce.date(),
   shiftStatus: z.enum(["open", "cancelled", "closed"]),
@@ -49,7 +54,8 @@ const ShiftSchema = z.object({
   shift_registrations: z.array(ShiftRegistration),
 });
 
-export const ShiftResponseSchema = ApiResponseSchema(ShiftSchema);
+export const ShiftResponseSchema = ApiPaginatedResponseSchema(ShiftSchema);
+export const CreateShiftResponseSchema = ApiResponseSchema(ShiftSchema);
 
 export type ShiftI = z.infer<typeof ShiftSchema>;
 export type ShiftResponse = z.infer<typeof ShiftResponseSchema>;

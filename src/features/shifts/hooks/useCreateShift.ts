@@ -6,8 +6,9 @@ export function useCreateShift() {
   const queryClient = useQueryClient();
   return useCallback(
     async (...args: Parameters<typeof createShift>) => {
-      await createShift(...args);
+      const result = await createShift(...args);
       await queryClient.invalidateQueries({ queryKey: ["shifts"] });
+      return result;
     },
     [queryClient],
   );

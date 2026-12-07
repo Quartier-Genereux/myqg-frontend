@@ -63,6 +63,23 @@ const Codes = lazy(() =>
     default: module.Codes,
   })),
 );
+
+const Memos = lazy(() =>
+  import("./routes/Memos").then((module) => ({
+    default: module.Memos,
+  })),
+);
+const MemoCreation = lazy(() =>
+  import("./routes/MemoCreation").then((module) => ({
+    default: module.MemoCreation,
+  })),
+);
+const MemoEdition = lazy(() =>
+  import("./routes/MemoEdition").then((module) => ({
+    default: module.MemoEdition,
+  })),
+);
+
 const Home = lazy(() =>
   import("./routes/Home").then((module) => ({
     default: module.Home,
@@ -78,7 +95,7 @@ const theme = createTheme({
   palette: {
     primary: { main: "#36478f", contrastText: "#ffffff" },
     secondary: { main: "#1cafaf", light: "#c3e8e5" },
-    error: { main: "#eb7748", light: "#ffd9c2" },
+    error: { main: "#eb7748", light: "#ffd9c2", contrastText: "#ffffff" },
     warning: { main: "#e4bb0b", light: "#f7e79f" },
   },
   typography: {
@@ -161,10 +178,20 @@ function App() {
                       element={<AuthorizationGuard role="GO" />}
                     >
                       <Route element={<AuthorizationGuard role="Codes" />}>
-                        <Route path=":codeId" element={<CodeEdition />} />
                         <Route path="create" element={<CodeCreation />} />
+                        <Route path=":codeId" element={<CodeEdition />} />
                       </Route>
                       <Route index element={<Codes />} />
+                    </Route>
+
+                    <Route path="memo">
+                      <Route
+                        element={<AuthorizationGuard role="Capitainerie" />}
+                      >
+                        <Route path="create" element={<MemoCreation />} />
+                        <Route path=":memoId" element={<MemoEdition />} />
+                      </Route>
+                      <Route index element={<Memos />} />
                     </Route>
 
                     <Route index element={<Home />} />

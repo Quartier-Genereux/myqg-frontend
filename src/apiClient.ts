@@ -1,4 +1,4 @@
-const API_URL = import.meta.env.VITE_API_URL;
+export const API_URL = import.meta.env.VITE_API_URL;
 
 type UnauthorizedHandler = () => Promise<void>;
 
@@ -17,6 +17,14 @@ export const apiClient = {
     return request(path, {
       method: "POST",
       body: JSON.stringify(body),
+      credentials: "include",
+    });
+  },
+
+  async postFormData(path: string, body?: FormData) {
+    return request(path, {
+      method: "POST",
+      body,
       credentials: "include",
     });
   },
@@ -50,7 +58,9 @@ async function request(
   const response = await fetch(`${API_URL}/api${path}`, {
     ...options,
     headers: {
-      "Content-Type": "application/json",
+      ...(options.method === "POST" && typeof options.body !== "string"
+        ? {}
+        : { "Content-Type": "application/json" }),
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...options.headers,
     },
@@ -73,6 +83,8 @@ async function request(
   if (!response.ok) {
     throw new Error(`API error: ${response.status}`);
   }
+
+  if (options.method === "DELETE") return;
 
   return await response.json();
 }

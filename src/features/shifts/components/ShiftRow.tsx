@@ -75,7 +75,9 @@ export function ShiftRow({ shift, roles, disableRegistration }: Props) {
           ) ? (
             <ShiftRoleCell key={role.documentId} role={role} shift={shift} />
           ) : (
-            <TableCell />
+            <TableCell key={role.documentId} align="center">
+              -
+            </TableCell>
           ),
         )}
     </TableRow>

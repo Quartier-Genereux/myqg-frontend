@@ -42,7 +42,7 @@ export interface CreateShiftI {
 
 const ShiftSchema = z.object({
   id: z.number(),
-  documentId: z.string(),
+  documentId: z.string().brand<"ShiftId">(),
   label: z.string().nullable().optional(),
   startTime: z.coerce.date(),
   endTime: z.coerce.date(),

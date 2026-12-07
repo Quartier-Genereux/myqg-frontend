@@ -58,7 +58,7 @@ export function ShiftRoleCell({ shift, role }: Props) {
     user.volunteer.roles.some((role) => role.documentId === role.documentId);
 
   return (
-    <TableCell key={role.documentId}>
+    <TableCell key={role.documentId} align="center">
       <Stack sx={{ alignItems: "center" }}>
         {registeredVolunteers.map((registration) => (
           <Fragment key={registration.documentId}>

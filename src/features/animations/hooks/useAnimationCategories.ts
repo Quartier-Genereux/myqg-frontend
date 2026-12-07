@@ -1,32 +1,11 @@
-import {
-  useQueries,
-  useQuery,
-  type QueryObserverSuccessResult,
-  type UseQueryResult,
-} from "@tanstack/react-query";
+import { useQueries, useQuery } from "@tanstack/react-query";
 import { getAnimationCategories } from "../api/getAnimationCategories";
 import { useMemo } from "react";
-import type {
-  AnimationCategoryI,
-  AnimationCategoryResponse,
-} from "../schemas/Animation";
-
-function filterSuccessQueryResult(
-  page: UseQueryResult<AnimationCategoryResponse>,
-): page is QueryObserverSuccessResult<AnimationCategoryResponse> {
-  return page.isSuccess && page.isEnabled;
-}
-
-function pageIsLoading(page: UseQueryResult<AnimationCategoryResponse>) {
-  return page.isLoading;
-}
-
-function mergePaginatedResponse(
-  acc: AnimationCategoryI[],
-  page: QueryObserverSuccessResult<AnimationCategoryResponse>,
-): AnimationCategoryI[] {
-  return [...acc, ...page.data.data];
-}
+import {
+  filterSuccessQueryResult,
+  mergePaginatedResponse,
+  pageIsLoading,
+} from "../../common/utils/unwrap-pagination";
 
 export function useAnimationCategories() {
   const { data } = useQuery({

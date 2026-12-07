@@ -12,6 +12,7 @@ import ListItemText from "@mui/material/ListItemText";
 import Toolbar from "@mui/material/Toolbar";
 import Typography from "@mui/material/Typography";
 import {
+  BookText,
   CalendarDays,
   KeyRound,
   LogOut,
@@ -41,6 +42,12 @@ const menu = [
     to: "/codes",
     icon: <KeyRound />,
     authorizedRoles: new Set(["GO", "Codes"]),
+  },
+  {
+    label: "Fiches",
+    to: "/memo",
+    icon: <BookText />,
+    authorizedRoles: new Set(["BG", "Capitainerie"]),
   },
 ];
 

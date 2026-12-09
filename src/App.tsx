@@ -12,12 +12,14 @@ import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { AuthorizationGuard } from "./features/auth/components/AuthorizationGuard";
 
 import dayjs from "dayjs";
-import "dayjs/locale/fr";
 import updateLocale from "dayjs/plugin/updateLocale";
 import { LinkBehavior } from "./components/LinkBehavior";
 import { lazy, Suspense } from "react";
 import { Loader } from "./components/Loader";
 import { RegistrationCompleteGuard } from "./components/RegistrationCompleteGuard";
+
+import "dayjs/locale/fr";
+import "react-time-ago/locale/fr"
 
 const Login = lazy(() =>
   import("./routes/Login").then((module) => ({

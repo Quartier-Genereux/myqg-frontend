@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import ReactTimeAgo from "react-time-ago";
 import {
   DataGrid,
   useGridApiRef,
@@ -62,6 +63,16 @@ const columns: GridColDef<VolunteerWithUserAndRoleI>[] = [
         })}
       </span>
     ),
+  },
+  {
+    field: "lastServiceDate",
+    headerName: "Dernier service",
+    renderCell: ({ row }) =>
+      row.lastServiceDate ? (
+        <ReactTimeAgo date={row.lastServiceDate} locale="fr" />
+      ) : (
+        "-"
+      ),
   },
 ];
 

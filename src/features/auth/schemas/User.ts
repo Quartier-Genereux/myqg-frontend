@@ -23,6 +23,7 @@ export const VolunteerSchema = z.object({
   lastName: z.string().nullable().optional(),
   createdAt: z.coerce.date(),
   updatedAt: z.coerce.date(),
+  lastServiceDate: z.coerce.date().nullable().optional(),
   publishedAt: z.coerce.date().nullable().optional(),
   isActive: z.boolean(),
 });

@@ -1,4 +1,5 @@
 import { apiClient } from "../../apiClient";
+import type { RegistrationPayload } from "./schemas/Register";
 import {
   LoginResponseSchema,
   UserWithVolunteerSchema,
@@ -14,6 +15,15 @@ export async function login(
     identifier,
     password,
   });
+  const parsedResult = LoginResponseSchema.safeParse(response);
+  if (!parsedResult.success) {
+    throw new Error(parsedResult.error.message, parsedResult.error);
+  }
+  return parsedResult.data;
+}
+
+export async function register(payload: RegistrationPayload) {
+  const response = await apiClient.post(`/auth/local/register`, payload);
   const parsedResult = LoginResponseSchema.safeParse(response);
   if (!parsedResult.success) {
     throw new Error(parsedResult.error.message, parsedResult.error);

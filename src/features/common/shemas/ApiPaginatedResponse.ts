@@ -22,3 +22,5 @@ export const ApiPaginatedResponseSchema = <T extends z.ZodType>(schema: T) =>
     data: z.array(schema),
     meta: ResponseMetaSchema,
   });
+
+export type ApiPaginatedResponseI = z.infer<typeof ApiPaginatedResponseSchema>

@@ -9,7 +9,7 @@ export function AuthorizationGuard({ role }: Props) {
   if (isLoading) {
     return null;
   }
-  if (!user || !user.volunteer.roles.some((userRole) => userRole.name === role))
+  if (!user || !user.volunteer?.roles.some((userRole) => userRole.name === role))
     return <Navigate to="/" />;
   return <Outlet />;
 }

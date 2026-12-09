@@ -17,10 +17,16 @@ import updateLocale from "dayjs/plugin/updateLocale";
 import { LinkBehavior } from "./components/LinkBehavior";
 import { lazy, Suspense } from "react";
 import { Loader } from "./components/Loader";
+import { RegistrationCompleteGuard } from "./components/RegistrationCompleteGuard";
 
 const Login = lazy(() =>
   import("./routes/Login").then((module) => ({
     default: module.Login,
+  })),
+);
+const Register = lazy(() =>
+  import("./routes/Register").then((module) => ({
+    default: module.Register,
   })),
 );
 const ForgotPassword = lazy(() =>
@@ -77,6 +83,12 @@ const MemoCreation = lazy(() =>
 const MemoEdition = lazy(() =>
   import("./routes/MemoEdition").then((module) => ({
     default: module.MemoEdition,
+  })),
+);
+
+const Users = lazy(() =>
+  import("./routes/Users").then((module) => ({
+    default: module.Users,
   })),
 );
 
@@ -138,6 +150,14 @@ const theme = createTheme({
         },
       },
     },
+    MuiTablePagination: {
+      styleOverrides: {
+        toolbar: {
+          display: "flex",
+          flexWrap: "wrap",
+        },
+      },
+    },
   },
 });
 
@@ -153,48 +173,60 @@ function App() {
               <Routes>
                 <Route element={<AuthLayout />}>
                   <Route path="login" element={<Login />} />
+                  <Route path="register" element={<Register />} />
                   <Route path="reset-password" element={<ForgotPassword />} />
                 </Route>
                 <Route element={<RequireAuth />}>
                   <Route element={<AppLayout />}>
-                    <Route
-                      path="shift"
-                      element={<AuthorizationGuard role="Capitainerie" />}
-                    >
-                      <Route path="create" element={<ShiftCreation />} />
-                    </Route>
-
-                    <Route path="animations">
-                      <Route element={<AuthorizationGuard role="Animation" />}>
-                        <Route path="create" element={<AnimationCreation />} />
-                      </Route>
-                      <Route index element={<Animations />} />
-                    </Route>
-
-                    <Route path="planning" element={<Planning />} />
-
-                    <Route
-                      path="codes"
-                      element={<AuthorizationGuard role="GO" />}
-                    >
-                      <Route element={<AuthorizationGuard role="Codes" />}>
-                        <Route path="create" element={<CodeCreation />} />
-                        <Route path=":codeId" element={<CodeEdition />} />
-                      </Route>
-                      <Route index element={<Codes />} />
-                    </Route>
-
-                    <Route path="memo">
+                    <Route element={<RegistrationCompleteGuard />}>
                       <Route
+                        path="shift"
                         element={<AuthorizationGuard role="Capitainerie" />}
                       >
-                        <Route path="create" element={<MemoCreation />} />
-                        <Route path=":memoId" element={<MemoEdition />} />
+                        <Route path="create" element={<ShiftCreation />} />
                       </Route>
-                      <Route index element={<Memos />} />
-                    </Route>
 
-                    <Route index element={<Home />} />
+                      <Route path="animations">
+                        <Route
+                          element={<AuthorizationGuard role="Animation" />}
+                        >
+                          <Route
+                            path="create"
+                            element={<AnimationCreation />}
+                          />
+                        </Route>
+                        <Route index element={<Animations />} />
+                      </Route>
+
+                      <Route path="planning" element={<Planning />} />
+
+                      <Route
+                        path="codes"
+                        element={<AuthorizationGuard role="GO" />}
+                      >
+                        <Route element={<AuthorizationGuard role="Codes" />}>
+                          <Route path="create" element={<CodeCreation />} />
+                          <Route path=":codeId" element={<CodeEdition />} />
+                        </Route>
+                        <Route index element={<Codes />} />
+                      </Route>
+
+                      <Route path="memo">
+                        <Route
+                          element={<AuthorizationGuard role="Capitainerie" />}
+                        >
+                          <Route path="create" element={<MemoCreation />} />
+                          <Route path=":memoId" element={<MemoEdition />} />
+                        </Route>
+                        <Route index element={<Memos />} />
+                      </Route>
+
+                      <Route path="users">
+                        <Route index element={<Users />} />
+                      </Route>
+
+                      <Route index element={<Home />} />
+                    </Route>
                   </Route>
                 </Route>
               </Routes>

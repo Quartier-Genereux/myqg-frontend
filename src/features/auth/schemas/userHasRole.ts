@@ -6,6 +6,7 @@ export function userHasRole(
 ): boolean;
 export function userHasRole(user: UserWithVolunteerI, role: RoleI): boolean;
 export function userHasRole(user: UserWithVolunteerI, role: RoleI | string) {
+  if (!user.volunteer) return false;
   if (typeof role === "string") {
     return user.volunteer.roles.some((r) => r.name === role);
   }

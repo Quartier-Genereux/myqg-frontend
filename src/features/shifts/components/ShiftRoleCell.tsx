@@ -50,12 +50,17 @@ export function ShiftRoleCell({ shift, role }: Props) {
     requirement.maxVolunteers > registeredVolunteers.length;
   const userIsRegistered = registeredVolunteers.some(
     (registration) =>
-      registration.volunteer.documentId === user?.volunteer.documentId,
+      registration.volunteer?.documentId === user?.volunteer?.documentId,
   );
   const userCanRegister =
     user &&
     !userIsRegistered &&
-    user.volunteer.roles.some((role) => role.documentId === role.documentId);
+    user.volunteer?.roles.some((r) => r.documentId === role.documentId);
+
+  const missingMinimalVolunteers = Math.max(
+    0,
+    (requirement?.minVolunteers ?? 0) - registeredVolunteers.length,
+  );
 
   return (
     <TableCell key={role.documentId} align="center">
@@ -65,7 +70,7 @@ export function ShiftRoleCell({ shift, role }: Props) {
             <Typography>
               {registration.volunteer.user.username}
               {registration.volunteer.documentId ===
-                user?.volunteer.documentId && (
+                user?.volunteer?.documentId && (
                 <IconButton
                   onClick={() => cancelRegistration(shift.documentId)}
                 >
@@ -75,6 +80,10 @@ export function ShiftRoleCell({ shift, role }: Props) {
             </Typography>
           </Fragment>
         ))}
+        {(!shiftIsOpenForRegistration || !userCanRegister) &&
+          Array.from({ length: missingMinimalVolunteers }).map((_v, index) => (
+            <Typography key={index}>-</Typography>
+          ))}
         {shiftIsOpenForRegistration && userCanRegister && (
           <StyledButton
             type="button"

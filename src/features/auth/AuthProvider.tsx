@@ -1,10 +1,12 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { AuthContext } from "./AuthContext";
-import { getMe, login } from "./auth.service";
+import { login, register } from "./auth.service";
 import type { LoginResponse, UserWithVolunteerI } from "./schemas/User";
 import { setUnauthorizedHandler } from "../../apiClient";
 import { resetPassword } from "./api/resetPassword";
 import { refreshToken } from "./api/refreshToken";
+import type { RegistrationPayload } from "./schemas/Register";
+import { useFetchMe } from "./hooks/useFetchMe";
 
 const TOKEN_KEY = import.meta.env.VITE_API_TOKEN_KEY;
 
@@ -14,7 +16,25 @@ interface Props {
 
 export function AuthProvider({ children }: Props) {
   const [user, setUser] = useState<UserWithVolunteerI | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const { setEnabled, data, isFetching, error } = useFetchMe();
+  const [isInitialized, setIsInitialized] = useState(false);
+  const isLoading = !isInitialized || (!data && isFetching);
+
+  useEffect(() => {
+    if (data) {
+      setUser(data);
+      setIsInitialized(true);
+    }
+  }, [data]);
+
+  useEffect(() => {
+    if (error) {
+      sessionStorage.removeItem(TOKEN_KEY);
+      setUser(null);
+
+      setIsInitialized(true);
+    }
+  }, [error]);
 
   async function handleAuthResponse(response: LoginResponse) {
     sessionStorage.setItem(TOKEN_KEY, response.jwt);
@@ -41,21 +61,11 @@ export function AuthProvider({ children }: Props) {
   useEffect(() => {
     async function restoreSession() {
       const token = sessionStorage.getItem(TOKEN_KEY);
-
       if (!token) {
-        setIsLoading(false);
+        setIsInitialized(true);
         return;
       }
-
-      try {
-        const currentUser = await getMe();
-        setUser(currentUser);
-      } catch {
-        sessionStorage.removeItem(TOKEN_KEY);
-        setUser(null);
-      } finally {
-        setIsLoading(false);
-      }
+      setEnabled(true);
     }
 
     restoreSession();
@@ -63,6 +73,11 @@ export function AuthProvider({ children }: Props) {
 
   async function handleLogin(identifier: string, password: string) {
     const result = await login(identifier, password);
+    handleAuthResponse(result);
+  }
+
+  async function handleRegistration(payload: RegistrationPayload) {
+    const result = await register(payload);
     handleAuthResponse(result);
   }
 
@@ -86,6 +101,7 @@ export function AuthProvider({ children }: Props) {
         isLoading,
         login: handleLogin,
         logout: handleLogout,
+        register: handleRegistration,
         resetPassword: handleResetPassword,
       }}
     >

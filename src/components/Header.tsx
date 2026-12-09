@@ -18,6 +18,7 @@ import {
   LogOut,
   Menu,
   PartyPopper,
+  UsersRound,
 } from "lucide-react";
 import { useState } from "react";
 import { useAuth } from "../features/auth/AuthContext";
@@ -48,6 +49,12 @@ const menu = [
     to: "/memo",
     icon: <BookText />,
     authorizedRoles: new Set(["BG", "Capitainerie"]),
+  },
+  {
+    label: "Bénévoles",
+    to: "/users",
+    icon: <UsersRound />,
+    authorizedRoles: new Set(["Capitainerie"]),
   },
 ];
 
@@ -83,7 +90,7 @@ export function Header() {
   };
 
   const authonrizedMenu = menu.filter((menuItem) =>
-    user?.volunteer.roles.some((role) =>
+    user?.volunteer?.roles.some((role) =>
       menuItem.authorizedRoles.has(role.name),
     ),
   );
@@ -122,7 +129,7 @@ export function Header() {
               MyQG
             </Typography>
             <MenuList sx={{ display: { xs: "none", md: "flex" } }}>
-              {menu.map((item) => (
+              {authonrizedMenu.map((item) => (
                 <MenuItem key={item.to} disablePadding>
                   <MenuLink component={NavLink} to={item.to}>
                     {item.label}

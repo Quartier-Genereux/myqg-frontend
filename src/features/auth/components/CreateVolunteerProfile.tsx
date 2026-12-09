@@ -11,7 +11,7 @@ import { useCreateVolunteerProfile } from "../hooks/useCreateVolunteerProfile";
 import CircularProgress from "@mui/material/CircularProgress";
 
 export function CreateVolunteerProfile() {
-  const { mutate, isPending, isSuccess } = useCreateVolunteerProfile();
+  const { mutate, isPending } = useCreateVolunteerProfile();
   const [payload, setPayload] = useState<CreateVolunteerPayload>({
     firstName: "",
     lastName: "",

@@ -11,16 +11,27 @@ import type { ShiftI } from "../schemas/Shift";
 import { LocalDate } from "../../common/components/LocalDate";
 import { ShiftRow } from "./ShiftRow";
 import type { RoleI } from "../../auth/schemas/User";
+import type { AnimationI } from "../../animations/schemas/Animation";
+import { AnimationRow } from "./AnimationRow";
 
 interface Props {
   shifts: ShiftI[];
+  animations?: AnimationI[];
   label: string;
   disableRegistration?: boolean;
 }
 
-export function ShiftsTable({ shifts, label, disableRegistration }: Props) {
-  const roles = shifts
-    .flatMap((shift) => shift.requirements)
+export function ShiftsTable({
+  shifts,
+  animations = [],
+  label,
+  disableRegistration,
+}: Props) {
+  const animationsRequirements = animations.flatMap(
+    (animation) => animation.requirements ?? [],
+  );
+  const shiftsRequirements = shifts.flatMap((shift) => shift.requirements);
+  const roles = [...animationsRequirements, ...shiftsRequirements]
     .reduce((acc: Array<RoleI>, requirement) => {
       if (!acc.some((role) => role.id === requirement.role.id)) {
         acc.push(requirement.role);
@@ -46,7 +57,23 @@ export function ShiftsTable({ shifts, label, disableRegistration }: Props) {
       },
       {} as Record<string, ShiftI[]>,
     ) ?? {};
-  const days = Object.keys(shiftPerDay).sort();
+
+  const animationsPerDay = animations.reduce(
+    (acc: Record<string, AnimationI[]>, animation: AnimationI) => {
+      const date = animation.startTime.toISOString().split("T")[0];
+      if (acc[date]) {
+        acc[date].push(animation);
+      } else {
+        acc[date] = [animation];
+      }
+      return acc;
+    },
+    {},
+  );
+
+  const days = Array.from(
+    new Set([...Object.keys(shiftPerDay), ...Object.keys(animationsPerDay)]),
+  ).sort();
 
   return (
     <TableContainer>
@@ -62,7 +89,16 @@ export function ShiftsTable({ shifts, label, disableRegistration }: Props) {
                 </TableCell>
               </TableRow>
 
-              {shiftPerDay[day].map((shift) => (
+              {animationsPerDay[day]?.map((animation) => (
+                <AnimationRow
+                  key={animation.documentId}
+                  animation={animation}
+                  roles={roles}
+                  disableRegistration={disableRegistration}
+                />
+              ))}
+
+              {shiftPerDay[day]?.map((shift) => (
                 <ShiftRow
                   shift={shift}
                   roles={roles}

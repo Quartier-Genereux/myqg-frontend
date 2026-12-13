@@ -12,6 +12,15 @@ export async function createAnimation(
   const query = qs.stringify({
     populate: {
       category: true,
+      registrations: {
+        populate: {
+          volunteer: {
+            populate: {
+              user: true,
+            },
+          },
+        },
+      },
     },
   });
   const response = await apiClient.post(`/animations?${query}`, {

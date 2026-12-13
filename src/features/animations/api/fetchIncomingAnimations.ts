@@ -22,6 +22,16 @@ export async function fetchIncomingAnimations(
       sort: ["startTime:asc"],
       populate: {
         category: true,
+        registrations: {
+          populate: {
+            role: true,
+            volunteer: {
+              populate: {
+                user: true,
+              },
+            },
+          },
+        },
       },
       pagination: {
         pageSize: pagination.pageSize ?? 25,

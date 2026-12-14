@@ -4,7 +4,7 @@ import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 import { DateTimePicker } from "@mui/x-date-pickers/DateTimePicker";
 import { useState, type SubmitEvent } from "react";
-import dayjs from "dayjs";
+import dayjs, { Dayjs } from "dayjs";
 import { useUserRoles } from "../../auth/hooks/useUserRoles";
 import type { PickerValue } from "@mui/x-date-pickers/internals";
 import type { AnimationI, CreateAnimationI } from "../schemas/Animation";
@@ -14,6 +14,7 @@ import { CreateRequirement } from "../../volunteer-requirements/components/Creat
 import { useCreateAnimation } from "../hooks/useCreateAnimation";
 import Breadcrumbs from "@mui/material/Breadcrumbs";
 import Link from "@mui/material/Link";
+import { AnimationTable } from "./AnimationTable";
 
 const today = dayjs();
 
@@ -35,28 +36,35 @@ export function CreateAnimation() {
     useAnimationCategories();
 
   const createAnimation = useCreateAnimation();
-  const [payload, setPayload] = useState<CreateAnimationI>({
+  const [payload, setPayload] = useState<
+    Omit<CreateAnimationI, "startTime" | "endTime"> & {
+      startTime: Dayjs | null;
+      endTime: Dayjs | null;
+    }
+  >({
     title: "",
     category: null,
-    startTime: dayjs().set("hour", 12).set("minute", 0).set("second", 0),
-    endTime: dayjs().set("hour", 18).set("minute", 0).set("second", 0),
+    startTime: null,
+    endTime: null,
     requirements: [],
   });
 
   const onSubmit = async (event: SubmitEvent) => {
     event.preventDefault();
-    const newAnimation = await createAnimation(payload);
-    const newAnimations = [...createdAnimations, newAnimation];
-    newAnimations.sort(sortAnimationsByDate);
-    setCreatedAnimation(newAnimations);
+    if (payload.category && payload.startTime && payload.endTime) {
+      const newAnimation = await createAnimation(payload as CreateAnimationI);
+      const newAnimations = [...createdAnimations, newAnimation];
+      newAnimations.sort(sortAnimationsByDate);
+      setCreatedAnimation(newAnimations);
 
-    setPayload({
-      ...payload,
-      title: "",
-      category: null,
-      startTime: payload.startTime.clone().add(1, "day"),
-      endTime: payload.endTime.clone().add(1, "day"),
-    });
+      setPayload({
+        ...payload,
+        title: "",
+        category: null,
+        startTime: payload.startTime.clone().add(1, "day"),
+        endTime: payload.endTime.clone().add(1, "day"),
+      });
+    }
   };
   const setStartTime = (value: PickerValue) => {
     const startTime = dayjs(value);
@@ -65,6 +73,14 @@ export function CreateAnimation() {
       startTime,
     });
   };
+  const setDefaultEndTime = (value: PickerValue) => {
+    const startTime = dayjs(value);
+    setPayload({
+      ...payload,
+      endTime: payload.endTime ?? startTime.clone().add(3, "hours"),
+    });
+  };
+
   const setEndTime = (value: PickerValue) => {
     const endTime = dayjs(value);
     setPayload({
@@ -110,6 +126,7 @@ export function CreateAnimation() {
           label="Début de l'animation"
           value={payload.startTime}
           onChange={setStartTime}
+          onAccept={setDefaultEndTime}
           minDate={today}
           sx={{ flex: "1 0 200px" }}
         />
@@ -184,6 +201,9 @@ export function CreateAnimation() {
       <Button type="submit" variant="contained" sx={{ marginY: 3 }}>
         Créer l'animation
       </Button>
+      {createdAnimations.length > 0 && (
+        <AnimationTable animations={createdAnimations} />
+      )}
     </Stack>
   );
 }

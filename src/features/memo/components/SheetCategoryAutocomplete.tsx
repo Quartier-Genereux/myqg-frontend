@@ -55,81 +55,79 @@ export function SheetCategoryAutocomplete({ value, onChange }: Props) {
   };
 
   return (
-    <>
-      <Autocomplete
-        value={autocompleteValue}
-        loading={loading || isPending}
-        onChange={async (_event, newValue) => {
-          if (typeof newValue === "string") {
-            setAutocompleteValue({
-              newValue: true,
-              inputValue: newValue,
-              label: `Créer ${newValue}`,
-            });
-            createCategory(newValue);
-          } else if (newValue) {
-            setAutocompleteValue(newValue);
-            if (newValue?.newValue) {
-              createCategory(newValue.inputValue);
-            } else {
-              onChange(newValue);
-            }
+    <Autocomplete
+      value={autocompleteValue}
+      loading={loading || isPending}
+      onChange={async (_event, newValue) => {
+        if (typeof newValue === "string") {
+          setAutocompleteValue({
+            newValue: true,
+            inputValue: newValue,
+            label: `Créer ${newValue}`,
+          });
+          createCategory(newValue);
+        } else if (newValue) {
+          setAutocompleteValue(newValue);
+          if (newValue?.newValue) {
+            createCategory(newValue.inputValue);
+          } else {
+            onChange(newValue);
           }
-        }}
-        filterOptions={(options, params) => {
-          const filtered = filter(options, params);
+        }
+      }}
+      filterOptions={(options, params) => {
+        const filtered = filter(options, params);
 
-          const { inputValue } = params;
-          // Suggest the creation of a new value
-          const isExisting = options.some(
-            (option) => !option.newValue && inputValue === option.title,
-          );
-          if (inputValue !== "" && !isExisting) {
-            filtered.push({
-              newValue: true,
-              label: `Créer "${inputValue}"`,
-              inputValue,
-            });
-          }
+        const { inputValue } = params;
+        // Suggest the creation of a new value
+        const isExisting = options.some(
+          (option) => !option.newValue && inputValue === option.title,
+        );
+        if (inputValue !== "" && !isExisting) {
+          filtered.push({
+            newValue: true,
+            label: `Créer "${inputValue}"`,
+            inputValue,
+          });
+        }
 
-          return filtered;
-        }}
-        selectOnFocus
-        clearOnBlur
-        handleHomeEndKeys
-        id="sheet-category-autocomplete"
-        options={validOptions}
-        getOptionLabel={(option) => {
-          // Value selected with enter, right from the input
-          if (typeof option === "string") {
-            return option;
-          }
-          if (option.newValue) {
-            return option.inputValue;
-          }
-          // Regular option
-          return option.title;
-        }}
-        renderOption={(props, option) => {
-          const { key, ...optionProps } = props;
-          return (
-            <li key={key} {...optionProps}>
-              {option.newValue ? option.label : option.title}
-            </li>
-          );
-        }}
-        freeSolo
-        fullWidth
-        resetHighlightOnMouseLeave
-        renderInput={(params) => (
-          <TextField
-            {...params}
-            variant="standard"
-            label="Catégorie de mémo"
-            margin="none"
-          />
-        )}
-      />
-    </>
+        return filtered;
+      }}
+      selectOnFocus
+      clearOnBlur
+      handleHomeEndKeys
+      id="sheet-category-autocomplete"
+      options={validOptions}
+      getOptionLabel={(option) => {
+        // Value selected with enter, right from the input
+        if (typeof option === "string") {
+          return option;
+        }
+        if (option.newValue) {
+          return option.inputValue;
+        }
+        // Regular option
+        return option.title;
+      }}
+      renderOption={(props, option) => {
+        const { key, ...optionProps } = props;
+        return (
+          <li key={key} {...optionProps}>
+            {option.newValue ? option.label : option.title}
+          </li>
+        );
+      }}
+      freeSolo
+      fullWidth
+      resetHighlightOnMouseLeave
+      renderInput={(params) => (
+        <TextField
+          {...params}
+          variant="standard"
+          label="Catégorie de mémo"
+          margin="none"
+        />
+      )}
+    />
   );
 }

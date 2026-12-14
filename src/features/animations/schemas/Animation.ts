@@ -21,11 +21,19 @@ const AnimationCategorySchema = z.object({
 export const AnimationCategoryResponseSchema = ApiPaginatedResponseSchema(
   AnimationCategorySchema,
 );
+export const CreateAnimationCategoryResponseSchema = ApiResponseSchema(
+  AnimationCategorySchema,
+);
 export type AnimationCategoryResponse = z.infer<
   typeof AnimationCategoryResponseSchema
 >;
 
 export type AnimationCategoryI = z.infer<typeof AnimationCategorySchema>;
+
+export interface CreateAnimationCategoryPayload {
+  title: string;
+  type: AnimationCategoryI["type"];
+}
 
 export interface CreateAnimationCategoryI {
   name: string;

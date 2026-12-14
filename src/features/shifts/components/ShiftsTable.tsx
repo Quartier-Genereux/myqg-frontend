@@ -13,6 +13,9 @@ import { ShiftRow } from "./ShiftRow";
 import type { RoleI } from "../../auth/schemas/User";
 import type { AnimationI } from "../../animations/schemas/Animation";
 import { AnimationRow } from "./AnimationRow";
+import { useAuth } from "../../auth/AuthContext";
+import { userHasRole } from "../../auth/schemas/userHasRole";
+import { useNavigate } from "react-router";
 
 interface Props {
   shifts: ShiftI[];
@@ -27,6 +30,10 @@ export function ShiftsTable({
   label,
   disableRegistration,
 }: Props) {
+  const { user } = useAuth();
+  const navigate = useNavigate();
+
+  const canEditShifts = user ? userHasRole(user, "Animation") : false;
   const animationsRequirements = animations.flatMap(
     (animation) => animation.requirements ?? [],
   );
@@ -104,6 +111,11 @@ export function ShiftsTable({
                   roles={roles}
                   key={shift.documentId}
                   disableRegistration={disableRegistration}
+                  onClick={
+                    canEditShifts
+                      ? () => navigate(`/shifts/${shift.documentId}`)
+                      : undefined
+                  }
                 />
               ))}
             </Fragment>

@@ -51,7 +51,7 @@ export function Planning() {
         <Typography variant="h2">Créneaux bénévoles</Typography>
         {user && userHasRole(user, "Capitainerie") && (
           <Link
-            href="/shift/create"
+            href="/shifts/create"
             component={Button}
             startIcon={<Plus size={20} />}
           >

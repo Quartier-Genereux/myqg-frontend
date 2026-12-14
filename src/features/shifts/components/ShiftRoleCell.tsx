@@ -72,7 +72,10 @@ export function ShiftRoleCell({ shift, role }: Props) {
               {registration.volunteer.documentId ===
                 user?.volunteer?.documentId && (
                 <IconButton
-                  onClick={() => cancelRegistration(shift.documentId)}
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    cancelRegistration(shift.documentId);
+                  }}
                 >
                   <X />
                 </IconButton>
@@ -87,7 +90,10 @@ export function ShiftRoleCell({ shift, role }: Props) {
         {shiftIsOpenForRegistration && userCanRegister && (
           <StyledButton
             type="button"
-            onClick={() => registerToShift(shift.documentId, role.documentId)}
+            onClick={(event) => {
+              event.stopPropagation();
+              registerToShift(shift.documentId, role.documentId);
+            }}
             startIcon={iconByName[role.name]}
           >
             Je m'inscris {role.name}

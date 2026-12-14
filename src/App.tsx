@@ -46,6 +46,11 @@ const Planning = lazy(() =>
     default: module.Planning,
   })),
 );
+const ShiftEdition = lazy(() =>
+  import("./routes/ShiftEdition").then((module) => ({
+    default: module.ShiftEdition,
+  })),
+);
 const AnimationCreation = lazy(() =>
   import("./routes/AnimationCreation").then((module) => ({
     default: module.AnimationCreation,
@@ -192,10 +197,11 @@ function App() {
                   <Route element={<AppLayout />}>
                     <Route element={<RegistrationCompleteGuard />}>
                       <Route
-                        path="shift"
+                        path="shifts"
                         element={<AuthorizationGuard role="Capitainerie" />}
                       >
                         <Route path="create" element={<ShiftCreation />} />
+                        <Route path=":shiftId" element={<ShiftEdition />} />
                       </Route>
 
                       <Route path="animations">

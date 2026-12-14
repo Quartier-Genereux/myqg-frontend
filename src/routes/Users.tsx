@@ -6,12 +6,16 @@ import {
   type GridColDef,
   type GridSortModel,
 } from "@mui/x-data-grid";
-import { Stack, TextField, Typography } from "@mui/material";
+import { IconButton, Stack, TextField, Typography } from "@mui/material";
 import { useFetchUsers } from "../features/users/hooks/useFetchUsers";
 import type { VolunteerWithUserAndRoleI } from "../features/users/schemas/Volunteer";
 import { VolunteerActiveSwitch } from "../features/users/components/VolunteerActiveSwitch";
 import { VolunteerRolePicker } from "../features/users/components/VolunteerRolePicker";
 import { Loader } from "../components/Loader";
+import { useAuth } from "../features/auth/AuthContext";
+import { userHasRole } from "../features/auth/schemas/userHasRole";
+import { useNavigate } from "react-router";
+import { RotateCcwClock } from "lucide-react";
 
 const columns: GridColDef<VolunteerWithUserAndRoleI>[] = [
   {
@@ -78,6 +82,9 @@ const columns: GridColDef<VolunteerWithUserAndRoleI>[] = [
 
 export function Users() {
   const apiRef = useGridApiRef();
+  const navigate = useNavigate();
+  const { user } = useAuth();
+  const isAdmin = user ? userHasRole(user, "Administratif") : false;
   const [pagination, setPagination] = useState<
     Parameters<typeof useFetchUsers>[0]
   >({
@@ -103,10 +110,17 @@ export function Users() {
           justifyContent: "space-between",
           flexDirection: "row",
           flexWrap: "wrap",
-          gap: 1,
+          gap: 2,
+          alignItems: "center",
         }}
       >
         <Typography variant="h2">Bénévoles</Typography>
+        {isAdmin && (
+          <IconButton onClick={() => navigate("/users/events")}>
+            <RotateCcwClock />
+          </IconButton>
+        )}
+        <div style={{ flex: 1 }}></div>
         <TextField
           value={pagination.query}
           variant="standard"
@@ -159,6 +173,11 @@ export function Users() {
           }}
           localeText={{
             noRowsLabel: "Aucun·e bénévole ne correspond à cette requête",
+          }}
+          onRowClick={({ row }) => {
+            if (isAdmin) {
+              navigate(`/users/${row.user.documentId}`);
+            }
           }}
           sx={{ border: 0 }}
         />

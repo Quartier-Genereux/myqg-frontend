@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { AuthContext } from "./AuthContext";
-import { login, register } from "./auth.service";
+import { login, logout, register } from "./auth.service";
 import type { LoginResponse, UserWithVolunteerI } from "./schemas/User";
 import { setUnauthorizedHandler } from "../../apiClient";
 import { resetPassword } from "./api/resetPassword";
@@ -88,7 +88,8 @@ export function AuthProvider({ children }: Props) {
     handleAuthResponse(result);
   }
 
-  function handleLogout() {
+  async function handleLogout() {
+    await logout();
     sessionStorage.removeItem(TOKEN_KEY);
     setUser(null);
   }

@@ -19,7 +19,7 @@ import { Loader } from "./components/Loader";
 import { RegistrationCompleteGuard } from "./components/RegistrationCompleteGuard";
 
 import "dayjs/locale/fr";
-import "react-time-ago/locale/fr"
+import "react-time-ago/locale/fr";
 
 const Login = lazy(() =>
   import("./routes/Login").then((module) => ({
@@ -91,6 +91,16 @@ const MemoEdition = lazy(() =>
 const Users = lazy(() =>
   import("./routes/Users").then((module) => ({
     default: module.Users,
+  })),
+);
+const UsersEvents = lazy(() =>
+  import("./routes/UserEvents").then((module) => ({
+    default: module.UserEvents,
+  })),
+);
+const User = lazy(() =>
+  import("./routes/User").then((module) => ({
+    default: module.User,
   })),
 );
 
@@ -224,6 +234,12 @@ function App() {
                       </Route>
 
                       <Route path="users">
+                        <Route
+                          element={<AuthorizationGuard role="Administratif" />}
+                        >
+                          <Route path="events" element={<UsersEvents />} />
+                          <Route path=":userId" element={<User />} />
+                        </Route>
                         <Route index element={<Users />} />
                       </Route>
 

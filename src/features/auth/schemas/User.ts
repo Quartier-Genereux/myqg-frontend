@@ -68,3 +68,4 @@ export type UserWithVolunteerI = z.infer<typeof UserWithVolunteerSchema>;
 export type VolunteerI = z.infer<typeof VolunteerWithRoleShema>;
 export type RoleResponse = z.infer<typeof RoleResponseSchema>;
 export type RoleI = z.infer<typeof RoleSchema>;
+export type UserI = z.infer<typeof UserSchema>;

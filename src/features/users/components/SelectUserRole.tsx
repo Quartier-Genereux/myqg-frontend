@@ -23,13 +23,7 @@ export function SelectUserRole({ value, onChange }: Props) {
       disabled={isPending}
       value={selectedIds}
       onChange={(event) => {
-        console.log("onChange", event.target.value);
         if (Array.isArray(event.target.value) && data) {
-          console.log(
-            data.data.filter((role) =>
-              event.target.value.includes(role.documentId),
-            ),
-          );
           onChange(
             data.data.filter((role) =>
               event.target.value.includes(role.documentId),

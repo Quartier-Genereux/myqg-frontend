@@ -37,7 +37,6 @@ export function SelectAnimationCategory({
     useState<AnimationCategoryOption | null>(value);
   const validOptions = options as AnimationCategoryOption[];
 
-  console.log("autocompleteValue", autocompleteValue);
   return (
     <>
       <CreateAnimationCategoryModal

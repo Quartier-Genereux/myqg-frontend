@@ -17,7 +17,7 @@ export function VolunteerPendingActivation() {
     }
     previousState.current = data;
   }, [queryClient, data]);
-  console.log(data);
+
   return (
     <>
       <Typography variant="h2">Bienvenue {data?.firstName}</Typography>

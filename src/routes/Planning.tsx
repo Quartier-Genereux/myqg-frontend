@@ -38,7 +38,7 @@ export function Planning() {
     after: shiftDateRange.min,
     before: shiftDateRange.max,
   });
-  console.log("animations", animations, shiftDateRange);
+
   return (
     <>
       <Stack

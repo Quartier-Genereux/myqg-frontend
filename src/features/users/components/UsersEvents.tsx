@@ -8,7 +8,7 @@ import Typography from "@mui/material/Typography";
 import TextField from "@mui/material/TextField";
 import { Loader } from "../../../components/Loader";
 import { UserEventType } from "./UserEventType";
-import { DateTimeField, DateTimePicker } from "@mui/x-date-pickers";
+import { DateTimePicker } from "@mui/x-date-pickers";
 import type { UserEventsFilters } from "../api/fetchUserEvents";
 import { RotateCcw } from "lucide-react";
 import { IconButton } from "@mui/material";

@@ -62,8 +62,6 @@ export function AnimationRoleCell({ animation, role }: Props) {
     (requirement?.minVolunteers ?? 0) - registeredVolunteers.length,
   );
 
-  console.log("missingMinimalVolunteers", missingMinimalVolunteers);
-
   return (
     <TableCell key={role.documentId} align="center">
       <Stack sx={{ alignItems: "center" }}>

@@ -10,7 +10,10 @@ export function VolunteerRolePicker({ volunteer }: Props) {
   return (
     <SelectUserRole
       value={volunteer.roles}
-      onChange={(roles) => mutate({ roles })}
+      onChange={(roles) => {
+        console.log("onChange", roles);
+        mutate({ roles });
+      }}
     />
   );
 }

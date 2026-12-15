@@ -20,7 +20,12 @@ export async function updateVolunteer(
   });
 
   const response = await apiClient.put(`/volunteers/${volunteerId}?${query}`, {
-    data: payload,
+    data: {
+      ...payload,
+      ...(payload.roles
+        ? { roles: { set: payload.roles.map((role) => role.documentId) } }
+        : {}),
+    },
   });
   return VolunteerApiResponseSchema.parse(response).data;
 }

@@ -7,6 +7,7 @@ export async function fetchVolunteer(volunteerId: VolunteerI["documentId"]) {
     populate: {
       roles: true,
     },
+    draft: true,
   });
   const response = await apiClient.get(`/volunteers/${volunteerId}?${query}`);
   const parseResult = VolunteerFetchResponseSchema.safeParse(response);

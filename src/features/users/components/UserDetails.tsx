@@ -11,13 +11,15 @@ import TimelineDot from "@mui/lab/TimelineDot";
 import type { UserI } from "../../auth/schemas/User";
 import type { PaginationI } from "../../common/shemas/Pagination";
 import { useFetchUserEvents } from "../hooks/useFetchUserEvents";
-import { Pagination, Stack } from "@mui/material";
+import { Pagination, Stack, Typography } from "@mui/material";
+import { useFetchUser } from "../hooks/useFetchUser";
 
 interface Props {
   userId: UserI["documentId"];
 }
 
 export function UserDetails({ userId }: Props) {
+  const { data: user } = useFetchUser(userId);
   const [pagination, setPagination] = useState<PaginationI>({
     page: 1,
     pageSize: 100,
@@ -28,6 +30,7 @@ export function UserDetails({ userId }: Props) {
 
   return (
     <Stack sx={{ gap: 3 }}>
+      <Typography variant="h2">{user?.user.username}</Typography>
       <Timeline>
         {data.data.map((event) => (
           <TimelineItem key={event.documentId}>

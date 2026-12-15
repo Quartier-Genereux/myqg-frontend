@@ -21,6 +21,7 @@
     "dayjs": "^1.11.23",
     "lucide-react": "^1.76.0",
     "mui-tel-input": "^11.0.0",
+    "notistack": "^3.0.2",
     "qs": "^6.17.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

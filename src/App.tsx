@@ -1,8 +1,14 @@
 import { Route, Routes } from "react-router";
+import { enqueueSnackbar, SnackbarProvider } from "notistack";
 import { AuthLayout } from "./layouts/AuthLayout";
 import { RequireAuth } from "./features/auth/RequireAuth";
 import { AuthProvider } from "./features/auth/AuthProvider";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import {
+  MutationCache,
+  QueryCache,
+  QueryClient,
+  QueryClientProvider,
+} from "@tanstack/react-query";
 import { AppLayout } from "./layouts/AppLayout";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
 import type { LinkProps } from "@mui/material/Link";
@@ -20,6 +26,7 @@ import { RegistrationCompleteGuard } from "./components/RegistrationCompleteGuar
 
 import "dayjs/locale/fr";
 import "react-time-ago/locale/fr";
+import { ApiError } from "./ApiError";
 
 const Login = lazy(() =>
   import("./routes/Login").then((module) => ({
@@ -183,89 +190,162 @@ const theme = createTheme({
   },
 });
 
-const queryClient = new QueryClient();
+function getErrorMessage(error: Error): string {
+  if (!(error instanceof ApiError)) {
+    return "Une erreur inattendue est survenue.";
+  }
+
+  if (error.isNetworkError) {
+    return "Impossible de contacter le serveur. Vérifiez votre connexion.";
+  }
+
+  switch (error.status) {
+    case 400:
+      return error.message || "Les données envoyées sont invalides.";
+
+    case 401:
+      return "Votre session a expiré. Veuillez vous reconnecter.";
+
+    case 403:
+      return "Vous n'avez pas les droits nécessaires pour effectuer cette action.";
+
+    case 404:
+      return "La ressource demandée n'existe pas.";
+
+    case 413:
+      return "Le fichier envoyé est trop volumineux.";
+
+    case 500:
+    case 502:
+    case 503:
+    case 504:
+      return "Une erreur serveur est survenue. Veuillez réessayer ultérieurement.";
+
+    default:
+      return error.message || "Une erreur inattendue est survenue.";
+  }
+}
+
+const queryClient = new QueryClient({
+  queryCache: new QueryCache({
+    onError: (error, query) => {
+      if (query.meta?.skipErrorToast) return;
+
+      enqueueSnackbar(getErrorMessage(error), {
+        variant: "error",
+      });
+    },
+  }),
+
+  mutationCache: new MutationCache({
+    onError: (error, _variables, _context, mutation) => {
+      if (mutation.meta?.skipErrorToast) return;
+
+      enqueueSnackbar(getErrorMessage(error), {
+        variant: "error",
+      });
+    },
+  }),
+
+  defaultOptions: {
+    queries: {
+      retry: 1,
+    },
+  },
+});
 
 function App() {
   return (
     <ThemeProvider theme={theme}>
       <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale="fr">
-        <QueryClientProvider client={queryClient}>
-          <AuthProvider>
-            <Suspense fallback={<Loader />}>
-              <Routes>
-                <Route element={<AuthLayout />}>
-                  <Route path="login" element={<Login />} />
-                  <Route path="register" element={<Register />} />
-                  <Route path="reset-password" element={<ForgotPassword />} />
-                </Route>
-                <Route element={<RequireAuth />}>
-                  <Route element={<AppLayout />}>
-                    <Route element={<RegistrationCompleteGuard />}>
-                      <Route
-                        path="shifts"
-                        element={<AuthorizationGuard role="Capitainerie" />}
-                      >
-                        <Route path="create" element={<ShiftCreation />} />
-                        <Route path=":shiftId" element={<ShiftEdition />} />
-                      </Route>
-
-                      <Route path="animations">
+        <SnackbarProvider
+          maxSnack={3}
+          autoHideDuration={5000}
+          anchorOrigin={{
+            vertical: "bottom",
+            horizontal: "right",
+          }}
+        >
+          <QueryClientProvider client={queryClient}>
+            <AuthProvider>
+              <Suspense fallback={<Loader />}>
+                <Routes>
+                  <Route element={<AuthLayout />}>
+                    <Route path="login" element={<Login />} />
+                    <Route path="register" element={<Register />} />
+                    <Route path="reset-password" element={<ForgotPassword />} />
+                  </Route>
+                  <Route element={<RequireAuth />}>
+                    <Route element={<AppLayout />}>
+                      <Route element={<RegistrationCompleteGuard />}>
                         <Route
-                          element={<AuthorizationGuard role="Animation" />}
-                        >
-                          <Route
-                            path="create"
-                            element={<AnimationCreation />}
-                          />
-                          <Route
-                            path=":animationId"
-                            element={<AnimationEdition />}
-                          />
-                        </Route>
-                        <Route index element={<Animations />} />
-                      </Route>
-
-                      <Route path="planning" element={<Planning />} />
-
-                      <Route
-                        path="codes"
-                        element={<AuthorizationGuard role="GO" />}
-                      >
-                        <Route element={<AuthorizationGuard role="Codes" />}>
-                          <Route path="create" element={<CodeCreation />} />
-                          <Route path=":codeId" element={<CodeEdition />} />
-                        </Route>
-                        <Route index element={<Codes />} />
-                      </Route>
-
-                      <Route path="memo">
-                        <Route
+                          path="shifts"
                           element={<AuthorizationGuard role="Capitainerie" />}
                         >
-                          <Route path="create" element={<MemoCreation />} />
-                          <Route path=":memoId" element={<MemoEdition />} />
+                          <Route path="create" element={<ShiftCreation />} />
+                          <Route path=":shiftId" element={<ShiftEdition />} />
                         </Route>
-                        <Route index element={<Memos />} />
-                      </Route>
 
-                      <Route path="users">
+                        <Route path="animations">
+                          <Route
+                            element={<AuthorizationGuard role="Animation" />}
+                          >
+                            <Route
+                              path="create"
+                              element={<AnimationCreation />}
+                            />
+                            <Route
+                              path=":animationId"
+                              element={<AnimationEdition />}
+                            />
+                          </Route>
+                          <Route index element={<Animations />} />
+                        </Route>
+
+                        <Route path="planning" element={<Planning />} />
+
                         <Route
-                          element={<AuthorizationGuard role="Administratif" />}
+                          path="codes"
+                          element={<AuthorizationGuard role="GO" />}
                         >
-                          <Route path="events" element={<UsersEvents />} />
-                          <Route path=":userId" element={<User />} />
+                          <Route element={<AuthorizationGuard role="Codes" />}>
+                            <Route path="create" element={<CodeCreation />} />
+                            <Route path=":codeId" element={<CodeEdition />} />
+                          </Route>
+                          <Route index element={<Codes />} />
                         </Route>
-                        <Route index element={<Users />} />
-                      </Route>
 
-                      <Route index element={<Home />} />
+                        <Route path="memo">
+                          <Route
+                            element={<AuthorizationGuard role="Capitainerie" />}
+                          >
+                            <Route path="create" element={<MemoCreation />} />
+                            <Route path=":memoId" element={<MemoEdition />} />
+                          </Route>
+                          <Route index element={<Memos />} />
+                        </Route>
+
+                        <Route path="users">
+                          <Route
+                            element={
+                              <AuthorizationGuard role="Administratif" />
+                            }
+                          >
+                            <Route path="events" element={<UsersEvents />} />
+                            <Route path=":userId" element={<User />} />
+                          </Route>
+                          <Route index element={<Users />} />
+                        </Route>
+
+                        <Route index element={<Home />} />
+                      </Route>
                     </Route>
                   </Route>
-                </Route>
-              </Routes>
-            </Suspense>
-          </AuthProvider>
-        </QueryClientProvider>
+                </Routes>
+              </Suspense>
+            </AuthProvider>
+          </QueryClientProvider>
+        </SnackbarProvider>
       </LocalizationProvider>
     </ThemeProvider>
   );

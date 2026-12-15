@@ -1,3 +1,5 @@
+import { ApiError, parseApiError } from "./ApiError";
+
 export const API_URL = import.meta.env.VITE_API_URL;
 
 type UnauthorizedHandler = () => Promise<void>;
@@ -54,17 +56,27 @@ async function request(
   noRetry: boolean = false,
 ) {
   const token = sessionStorage.getItem("token");
-
-  const response = await fetch(`${API_URL}/api${path}`, {
-    ...options,
-    headers: {
-      ...(options.method === "POST" && typeof options.body !== "string"
-        ? {}
-        : { "Content-Type": "application/json" }),
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      ...options.headers,
-    },
-  });
+  let response: Response | null = null;
+  try {
+    response = await fetch(`${API_URL}/api${path}`, {
+      ...options,
+      headers: {
+        ...(options.method === "POST" && typeof options.body !== "string"
+          ? {}
+          : { "Content-Type": "application/json" }),
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        ...options.headers,
+      },
+    });
+  } catch (e) {
+    throw new ApiError(
+      "Impossible de contacter le serveur. Vérifiez votre connexion.",
+      {
+        status: null,
+        cause: e,
+      },
+    );
+  }
 
   if (response.status === 401) {
     sessionStorage.removeItem("token");
@@ -81,7 +93,7 @@ async function request(
   }
 
   if (!response.ok) {
-    throw new Error(`API error: ${response.status}`);
+    throw await parseApiError(response);
   }
 
   if (options.method === "DELETE") return;

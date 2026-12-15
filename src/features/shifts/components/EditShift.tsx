@@ -11,7 +11,9 @@ import { ShiftForm } from "./ShiftForm";
 import { useUserRoles } from "../../auth/hooks/useUserRoles";
 import { useUpdateShift } from "../hooks/useUpdateShift";
 import { useNavigate } from "react-router";
-import { Alert } from "@mui/material";
+import { Alert, Button } from "@mui/material";
+import { ConfirmationModal } from "../../common/components/ConfirmationModal";
+import { useDeleteShift } from "../hooks/useDeleteShift";
 
 interface Props {
   shiftId: ShiftI["documentId"];
@@ -23,8 +25,10 @@ export function EditShift({ shiftId }: Props) {
   const navigate = useNavigate();
 
   const { mutateAsync, error } = useUpdateShift(shiftId);
+  const { mutateAsync: deleteShift } = useDeleteShift(shiftId);
 
   const [payload, setPayload] = useState<CreateShiftI | null>(null);
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
 
   useEffect(() => {
     if (!shift) return;
@@ -46,6 +50,11 @@ export function EditShift({ shiftId }: Props) {
     event.preventDefault();
     if (!payload) return;
     await mutateAsync(payload);
+    navigate("/planning");
+  };
+
+  const handleDelete = async () => {
+    await deleteShift();
     navigate("/planning");
   };
 
@@ -73,6 +82,32 @@ export function EditShift({ shiftId }: Props) {
       ) : (
         <Loader />
       )}
+      <Button
+        type="button"
+        color="error"
+        variant="contained"
+        sx={{ marginY: 3 }}
+        onClick={() => setShowDeleteModal(true)}
+      >
+        Supprimer le créneau
+      </Button>
+
+      <ConfirmationModal
+        open={showDeleteModal}
+        onConfirm={handleDelete}
+        onCancel={() => setShowDeleteModal(false)}
+        title={`Confirmer la suppression de du créneau du ${shift?.startTime.toLocaleDateString(
+          "fr-FR",
+          {
+            weekday: "long",
+            day: "2-digit",
+            month: "long",
+            hour: "2-digit",
+            minute: "2-digit",
+          },
+        )}`}
+        message={`Cette opération ne pourra pas être annulée.`}
+      />
     </Stack>
   );
 }

@@ -14,6 +14,7 @@ export async function getUpcomingShifts(
         startTime: {
           $gte: getYesterday(),
         },
+        shiftStatus: { $ne: "cancelled" },
       },
       status: "published",
       pagination: {

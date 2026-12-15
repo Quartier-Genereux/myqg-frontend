@@ -13,11 +13,23 @@ interface Props {
   animation: AnimationI;
   roles: RoleI[];
   disableRegistration?: boolean;
+  onClick?: () => void;
 }
 
-export function AnimationRow({ animation, roles, disableRegistration }: Props) {
+export function AnimationRow({
+  animation,
+  roles,
+  disableRegistration,
+  onClick,
+}: Props) {
   return (
-    <TableRow sx={{ "&:last-child td, &:last-child th": { border: 0 } }}>
+    <TableRow
+      sx={{
+        "&:last-child td, &:last-child th": { border: 0 },
+        cursor: onClick ? "pointer" : "default",
+      }}
+      onClick={onClick}
+    >
       {!disableRegistration && (
         <TableCell width={24}>
           <Stack sx={{ gap: 0, justifyContent: "center" }}>

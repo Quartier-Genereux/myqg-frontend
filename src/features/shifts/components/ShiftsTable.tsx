@@ -33,7 +33,9 @@ export function ShiftsTable({
   const { user } = useAuth();
   const navigate = useNavigate();
 
-  const canEditShifts = user ? userHasRole(user, "Animation") : false;
+  const canEditShifts = !!user && userHasRole(user, "Capitainerie");
+  const canEditAnimations = !!user && userHasRole(user, "Animation");
+
   const animationsRequirements = animations.flatMap(
     (animation) => animation.requirements ?? [],
   );
@@ -102,6 +104,11 @@ export function ShiftsTable({
                   animation={animation}
                   roles={roles}
                   disableRegistration={disableRegistration}
+                  onClick={
+                    canEditAnimations
+                      ? () => navigate(`/animations/${animation.documentId}`)
+                      : undefined
+                  }
                 />
               ))}
 

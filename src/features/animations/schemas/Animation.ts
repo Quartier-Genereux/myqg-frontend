@@ -48,6 +48,14 @@ export interface CreateAnimationI {
   requirements: CreateRequirementI[];
 }
 
+export type PendingCreationAnimationPayload = Omit<
+  CreateAnimationI,
+  "startTime" | "endTime"
+> & {
+  startTime: Dayjs | null;
+  endTime: Dayjs | null;
+};
+
 const VolunteerWithUserShema = z.intersection(
   VolunteerSchema,
   z.object({

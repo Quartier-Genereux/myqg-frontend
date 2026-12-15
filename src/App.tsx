@@ -56,6 +56,11 @@ const AnimationCreation = lazy(() =>
     default: module.AnimationCreation,
   })),
 );
+const AnimationEdition = lazy(() =>
+  import("./routes/AnimationEdition").then((module) => ({
+    default: module.AnimationEdition,
+  })),
+);
 const Animations = lazy(() =>
   import("./routes/Animations").then((module) => ({
     default: module.Animations,
@@ -211,6 +216,10 @@ function App() {
                           <Route
                             path="create"
                             element={<AnimationCreation />}
+                          />
+                          <Route
+                            path=":animationId"
+                            element={<AnimationEdition />}
                           />
                         </Route>
                         <Route index element={<Animations />} />

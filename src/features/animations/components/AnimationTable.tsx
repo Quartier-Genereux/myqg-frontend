@@ -8,19 +8,35 @@ import type { AnimationI } from "../schemas/Animation";
 import { LocalDate } from "../../common/components/LocalDate";
 import { LocalTime } from "../../common/components/LocalTime";
 import { Alert, Stack } from "@mui/material";
+import { useAuth } from "../../auth/AuthContext";
+import { userHasRole } from "../../auth/schemas/userHasRole";
+import { useNavigate } from "react-router";
 
 interface Props {
   animations: AnimationI[];
 }
 
 export function AnimationTable({ animations }: Props) {
-  if (animations.length === 0) return <Alert severity="info">Aucune animation</Alert>;
+  const { user } = useAuth();
+  const canEdit = !!user && userHasRole(user, "Animation");
+  const navigate = useNavigate();
+
+  if (animations.length === 0)
+    return <Alert severity="info">Aucune animation</Alert>;
   return (
     <TableContainer>
       <Table aria-label="Tableau des animations" size="small">
         <TableBody>
           {animations.map((animation) => (
-            <TableRow key={animation.documentId}>
+            <TableRow
+              key={animation.documentId}
+              onClick={
+                canEdit
+                  ? () => navigate(`/animations/${animation.documentId}`)
+                  : undefined
+              }
+              sx={canEdit ? { cursor: "pointer" } : undefined}
+            >
               <TableCell>
                 <LocalDate date={animation.startTime} />
               </TableCell>

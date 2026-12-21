@@ -127,6 +127,18 @@ const ShiftReportCreation = lazy(() =>
   })),
 );
 
+const Appro = lazy(() =>
+  import("./routes/Appro").then((module) => ({
+    default: module.Appro,
+  })),
+);
+
+const Finances = lazy(() =>
+  import("./routes/Finances").then((module) => ({
+    default: module.Finances,
+  })),
+);
+
 const Home = lazy(() =>
   import("./routes/Home").then((module) => ({
     default: module.Home,
@@ -354,6 +366,20 @@ function App() {
                             <Route path=":userId" element={<User />} />
                           </Route>
                           <Route index element={<Users />} />
+                        </Route>
+
+                        <Route
+                          path="appro"
+                          element={<AuthorizationGuard role="Appro" />}
+                        >
+                          <Route index element={<Appro />} />
+                        </Route>
+
+                        <Route
+                          path="finances"
+                          element={<AuthorizationGuard role="Finances" />}
+                        >
+                          <Route index element={<Finances />} />
                         </Route>
 
                         <Route index element={<Home />} />

@@ -17,15 +17,20 @@ import {
   KeyRound,
   LogOut,
   Menu,
+  NotebookText,
   PartyPopper,
+  PiggyBank,
+  UserRoundShield,
   UsersRound,
 } from "lucide-react";
-import { useState } from "react";
-import { useAuth } from "../features/auth/AuthContext";
-import { styled } from "@mui/material/styles";
+import { Fragment, useState } from "react";
+import { useAuth } from "../../features/auth/AuthContext";
 import { NavLink } from "react-router";
+import type { MenuItem } from "./MenuItem";
+import { MenuLink, MenuList, StyledMenuItem } from "./StyledMenuItem";
+import { MenuGroupItem } from "./MenuGroupItem";
 
-const menu = [
+const menu: MenuItem[] = [
   {
     label: "Planning",
     to: "/planning",
@@ -51,35 +56,31 @@ const menu = [
     authorizedRoles: new Set(["BG", "Capitainerie"]),
   },
   {
-    label: "Bénévoles",
-    to: "/users",
-    icon: <UsersRound />,
-    authorizedRoles: new Set(["Capitainerie"]),
+    label: "Équipes",
+    icon: <UserRoundShield />,
+    authorizedRoles: new Set(["Capitainerie", "Finances", "Appro"]),
+    children: [
+      {
+        label: "Bénévoles",
+        to: "/users",
+        icon: <UsersRound />,
+        authorizedRoles: new Set(["Capitainerie"]),
+      },
+      {
+        label: "Appro",
+        to: "/appro",
+        icon: <NotebookText />,
+        authorizedRoles: new Set(["Appro"]),
+      },
+      {
+        label: "Finances",
+        to: "/finances",
+        icon: <PiggyBank />,
+        authorizedRoles: new Set(["Finances"]),
+      },
+    ],
   },
 ];
-
-const MenuList = styled(List)({
-  margin: 0,
-  padding: 0,
-  alignSelf: "stretch",
-  display: "flex",
-  flexDirection: "row",
-  alignItems: "stretch",
-});
-
-const MenuItem = styled(ListItem)({
-  display: "flex",
-  alignItems: "stretch",
-  justifyContent: "stretch",
-});
-
-const MenuLink = styled(ListItemButton)(({ theme }) => ({
-  "&.active": {
-    backgroundColor: theme.palette.primary.dark,
-    color: theme.palette.primary.contrastText,
-    fontWeight: 500,
-  },
-})) as typeof ListItemButton;
 
 export function Header() {
   const { logout, user } = useAuth();
@@ -102,18 +103,49 @@ export function Header() {
       </Typography>
       <Divider />
       <List>
-        {authonrizedMenu.map((item) => (
-          <ListItem key={item.to} disablePadding>
-            <ListItemButton
-              component={NavLink}
-              to={item.to}
-              sx={{ textAlign: "left" }}
-            >
-              <ListItemIcon>{item.icon}</ListItemIcon>
-              <ListItemText primary={item.label} />
-            </ListItemButton>
-          </ListItem>
-        ))}
+        {authonrizedMenu.map((item) =>
+          item.to !== undefined ? (
+            <ListItem key={item.to} disablePadding>
+              <ListItemButton
+                component={NavLink}
+                to={item.to}
+                sx={{ textAlign: "left" }}
+              >
+                <ListItemIcon>{item.icon}</ListItemIcon>
+                <ListItemText primary={item.label} />
+              </ListItemButton>
+            </ListItem>
+          ) : (
+            <Fragment key={item.label}>
+              <ListItem>
+                <ListItemIcon>{item.icon}</ListItemIcon>
+                <ListItemText primary={item.label} />
+              </ListItem>
+              <ListItem>
+                <List sx={{ marginTop: 0, paddingTop: 0 }}>
+                  {item.children
+                    .filter((menuItem) =>
+                      user?.volunteer?.roles.some((role) =>
+                        menuItem.authorizedRoles.has(role.name),
+                      ),
+                    )
+                    .map((child) => (
+                      <ListItem key={child.to} disablePadding>
+                        <ListItemButton
+                          component={NavLink}
+                          to={child.to}
+                          sx={{ textAlign: "left" }}
+                        >
+                          <ListItemIcon>{child.icon}</ListItemIcon>
+                          <ListItemText primary={child.label} />
+                        </ListItemButton>
+                      </ListItem>
+                    ))}
+                </List>
+              </ListItem>
+            </Fragment>
+          ),
+        )}
       </List>
     </Box>
   );
@@ -129,13 +161,17 @@ export function Header() {
               MyQG
             </Typography>
             <MenuList sx={{ display: { xs: "none", md: "flex" } }}>
-              {authonrizedMenu.map((item) => (
-                <MenuItem key={item.to} disablePadding>
-                  <MenuLink component={NavLink} to={item.to}>
-                    {item.label}
-                  </MenuLink>
-                </MenuItem>
-              ))}
+              {authonrizedMenu.map((item) =>
+                item.to !== undefined ? (
+                  <StyledMenuItem key={item.to} disablePadding>
+                    <MenuLink component={NavLink} to={item.to}>
+                      {item.label}
+                    </MenuLink>
+                  </StyledMenuItem>
+                ) : (
+                  <MenuGroupItem key={item.label} item={item} user={user} />
+                ),
+              )}
             </MenuList>
             <IconButton
               onClick={logout}

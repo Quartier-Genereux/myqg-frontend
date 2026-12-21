@@ -27,7 +27,7 @@ export function CreateShiftReport({ shiftId }: Props) {
   const { mutateAsync: createShiftReport } = useCreateShiftReport(shiftId);
   const { mutateAsync: createStockReport } = useCreateStockReport(shiftId);
 
-  const { data: currentStockReports } = useStockReports();
+  const { data: currentStockReports } = useStockReports({ active: true });
 
   const [isPending, setIsPending] = useState(false);
   const [payload, setPayload] = useState<CreateShiftReportPayload>({

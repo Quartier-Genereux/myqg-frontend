@@ -1,4 +1,4 @@
-import { useQueries, useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQueries, useQuery } from "@tanstack/react-query";
 import { fetchStockReports } from "../api/fetchStockReports";
 import { useMemo } from "react";
 import {
@@ -6,22 +6,26 @@ import {
   mergePaginatedResponse,
   pageIsLoading,
 } from "../../common/utils/unwrap-pagination";
+import type { StockReportQuery } from "../schemas/StockReport";
 
 const PER_PAGE = 100;
 
-export function useStockReports() {
+export function useStockReports(query?: StockReportQuery) {
   const { data } = useQuery({
-    queryKey: ["stock-reports", `${1}`],
-    queryFn: () => fetchStockReports({ pageSize: PER_PAGE, page: 1 }),
+    queryKey: ["stock-reports", `${query?.active}-${1}`],
+    placeholderData: keepPreviousData,
+    queryFn: () => fetchStockReports({ ...query, pageSize: PER_PAGE, page: 1 }),
   });
 
   const pageCount = data ? data.meta.pagination.pageCount : 0;
   const pages = useQueries({
     queries: Array.from({ length: pageCount }, (_, index) => {
       return {
-        queryKey: ["animation-categories", index + 1],
+        queryKey: ["stock-reports", `${query?.active}-${index + 1}`],
+        placeholderData: keepPreviousData,
         queryFn: () =>
           fetchStockReports({
+            ...query,
             pageSize: PER_PAGE,
             page: index + 1,
           }),

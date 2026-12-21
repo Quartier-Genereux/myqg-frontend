@@ -121,6 +121,12 @@ const User = lazy(() =>
   })),
 );
 
+const ShiftReportCreation = lazy(() =>
+  import("./routes/ShiftReportCreation").then((module) => ({
+    default: module.ShiftReportCreation,
+  })),
+);
+
 const Home = lazy(() =>
   import("./routes/Home").then((module) => ({
     default: module.Home,
@@ -323,6 +329,19 @@ function App() {
                             <Route path=":memoId" element={<MemoEdition />} />
                           </Route>
                           <Route index element={<Memos />} />
+                        </Route>
+
+                        <Route
+                          path="reports"
+                          element={<AuthorizationGuard role="GO" />}
+                        >
+                          <Route path="create">
+                            <Route
+                              path=":shiftId"
+                              element={<ShiftReportCreation />}
+                            />
+                            <Route index element={<ShiftReportCreation />} />
+                          </Route>
                         </Route>
 
                         <Route path="users">

@@ -13,6 +13,7 @@ import { useRegisterToShift } from "../hooks/useRegisterToShift";
 import { useCancelRegistrationToShift } from "../hooks/useCancelRegistrationToShift";
 import { useAuth } from "../../auth/AuthContext";
 import type { RoleI } from "../../auth/schemas/User";
+import { Link } from "react-router";
 
 const iconByName: Record<string, ReactNode> = {
   GO: <GraduationCap />,
@@ -65,24 +66,37 @@ export function ShiftRoleCell({ shift, role }: Props) {
   return (
     <TableCell key={role.documentId} align="center">
       <Stack sx={{ alignItems: "center" }}>
-        {registeredVolunteers.map((registration) => (
-          <Fragment key={registration.documentId}>
-            <Typography>
-              {registration.volunteer.user.username}
-              {registration.volunteer.documentId ===
-                user?.volunteer?.documentId && (
-                <IconButton
-                  onClick={(event) => {
-                    event.stopPropagation();
-                    cancelRegistration(shift.documentId);
-                  }}
+        {registeredVolunteers.map((registration) => {
+          const isCurrentUser =
+            registration.volunteer.documentId === user?.volunteer?.documentId;
+          return (
+            <Stack key={registration.documentId}>
+              <Typography>
+                {registration.volunteer.user.username}
+                {isCurrentUser && (
+                  <IconButton
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      cancelRegistration(shift.documentId);
+                    }}
+                  >
+                    <X />
+                  </IconButton>
+                )}
+              </Typography>
+              {isCurrentUser && registration.role.name === "GO" && (
+                <Link
+                  onClick={(event) => event.stopPropagation()}
+                  to={`/reports/create/${shift.documentId}`}
                 >
-                  <X />
-                </IconButton>
+                  <Button variant="contained" size="small">
+                    Faire le rapport
+                  </Button>
+                </Link>
               )}
-            </Typography>
-          </Fragment>
-        ))}
+            </Stack>
+          );
+        })}
         {(!shiftIsOpenForRegistration || !userCanRegister) &&
           Array.from({ length: missingMinimalVolunteers }).map((_v, index) => (
             <Typography key={index}>-</Typography>

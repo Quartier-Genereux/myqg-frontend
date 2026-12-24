@@ -16,6 +16,7 @@ import { useAuth } from "../features/auth/AuthContext";
 import { userHasRole } from "../features/auth/schemas/userHasRole";
 import { useNavigate } from "react-router";
 import { RotateCcwClock } from "lucide-react";
+import { dataGridSlotProps } from "../features/common/dataGridPaginationSlotProps";
 
 const columns: GridColDef<VolunteerWithUserAndRoleI>[] = [
   {
@@ -180,6 +181,7 @@ export function Users() {
             }
           }}
           sx={{ border: 0 }}
+          slotProps={dataGridSlotProps}
         />
       )}
     </>

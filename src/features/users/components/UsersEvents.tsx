@@ -12,6 +12,7 @@ import { DateTimePicker } from "@mui/x-date-pickers";
 import type { UserEventsFilters } from "../api/fetchUserEvents";
 import { RotateCcw } from "lucide-react";
 import { IconButton } from "@mui/material";
+import { dataGridSlotProps } from "../../common/dataGridPaginationSlotProps";
 
 const columns: GridColDef<UserEventI>[] = [
   {
@@ -187,6 +188,7 @@ export function UsersEvents() {
             noRowsLabel: "Aucun·e bénévole ne correspond à cette requête",
           }}
           sx={{ border: 0 }}
+          slotProps={dataGridSlotProps}
         />
       )}
     </>

@@ -5,6 +5,7 @@ import { Loader } from "../../../components/Loader";
 import { DataGrid, useGridApiRef, type GridColDef } from "@mui/x-data-grid";
 import type { ShiftReportI } from "../schemas/ShiftReport";
 import Alert from "@mui/material/Alert";
+import { dataGridSlotProps } from "../../common/dataGridPaginationSlotProps";
 
 const columns: GridColDef<ShiftReportI>[] = [
   {
@@ -145,6 +146,7 @@ export function ShiftReportArray() {
         noRowsLabel: "Aucun·e rapport de service ne correspond à cette requête",
       }}
       sx={{ border: 0 }}
+      slotProps={dataGridSlotProps}
     />
   );
 }

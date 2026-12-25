@@ -11,6 +11,7 @@ import {
 } from "@tanstack/react-query";
 import { AppLayout } from "./layouts/AppLayout";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
+import CssBaseline from "@mui/material/CssBaseline";
 import type { LinkProps } from "@mui/material/Link";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 
@@ -151,7 +152,12 @@ dayjs.updateLocale("fr-FR", {
 });
 
 const theme = createTheme({
+  colorSchemes: {
+    dark: false,
+    light: true,
+  },
   palette: {
+    mode: "light",
     primary: { main: "#36478f", contrastText: "#ffffff" },
     secondary: { main: "#1cafaf", light: "#c3e8e5" },
     error: { main: "#eb7748", light: "#ffd9c2", contrastText: "#ffffff" },
@@ -274,7 +280,8 @@ const queryClient = new QueryClient({
 
 function App() {
   return (
-    <ThemeProvider theme={theme}>
+    <ThemeProvider theme={theme} defaultMode="light" storageManager={null}>
+      <CssBaseline />
       <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale="fr">
         <SnackbarProvider
           maxSnack={3}

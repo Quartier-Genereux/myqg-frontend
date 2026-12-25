@@ -33,9 +33,14 @@ export function AnimationForm({ payload, setPayload }: Props) {
   };
   const setDefaultEndTime = (value: PickerValue) => {
     const startTime = dayjs(value);
+    const newEndTime = startTime.clone().add(3, "hours");
     setPayload({
       ...payload,
-      endTime: payload.endTime ?? startTime.clone().add(3, "hours"),
+      startTime,
+      endTime:
+        !payload.endTime || payload.endTime.diff(newEndTime) < 3600000
+          ? newEndTime
+          : payload.endTime,
     });
   };
 

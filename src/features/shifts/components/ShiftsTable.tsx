@@ -48,8 +48,8 @@ export function ShiftsTable({
       return acc;
     }, [])
     .sort((role1, role2) => {
-      if (role1.id < role2.id) return -1;
-      if (role1.id > role2.id) return 1;
+      if (role1.id < role2.id) return 1;
+      if (role1.id > role2.id) return -1;
       return 0;
     });
 

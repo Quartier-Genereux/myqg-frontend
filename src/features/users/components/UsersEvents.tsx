@@ -185,7 +185,7 @@ export function UsersEvents() {
             includeHeaders: false,
           }}
           localeText={{
-            noRowsLabel: "Aucun·e bénévole ne correspond à cette requête",
+            noRowsLabel: "Aucun évènement ne correspond à cette requête",
           }}
           sx={{ border: 0 }}
           slotProps={dataGridSlotProps}

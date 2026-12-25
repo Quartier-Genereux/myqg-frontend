@@ -98,9 +98,11 @@ export function Header() {
 
   const drawer = (
     <Box onClick={handleDrawerToggle} sx={{ textAlign: "center" }}>
-      <Typography variant="h6" sx={{ my: 2 }}>
-        MyQG
-      </Typography>
+      <NavLink to="/" style={{ textDecoration: "none", color: "inherit" }}>
+        <Typography variant="h6" sx={{ my: 2 }}>
+          MyQG
+        </Typography>
+      </NavLink>
       <Divider />
       <List>
         {authonrizedMenu.map((item) =>
@@ -158,7 +160,12 @@ export function Header() {
         <Container>
           <Toolbar disableGutters sx={{ gap: 2 }}>
             <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
-              MyQG
+              <NavLink
+                to="/"
+                style={{ color: "inherit", textDecoration: "none" }}
+              >
+                MyQG
+              </NavLink>
             </Typography>
             <MenuList sx={{ display: { xs: "none", md: "flex" } }}>
               {authonrizedMenu.map((item) =>

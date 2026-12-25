@@ -10,7 +10,7 @@ export function AppLayout() {
   return (
     <>
       <Header />
-      <Container sx={{ marginTop: 2 }}>
+      <Container sx={{ marginTop: 2, marginBottom: 4 }}>
         <Suspense fallback={<Loader />}>
           <Stack sx={{ gap: 4 }}>
             <Outlet />

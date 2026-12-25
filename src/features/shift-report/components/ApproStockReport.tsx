@@ -13,6 +13,7 @@ import { useUpdateStockReport } from "../hooks/useUpdateStockReport";
 import { getOneWeekAgo } from "../utils/getOneWeekAgo";
 import { useMemo } from "react";
 import type { StockReportI } from "../schemas/StockReport";
+import Alert from "@mui/material/Alert";
 
 const sortByCreatedAt = (a: StockReportI, b: StockReportI) => {
   if (a.createdAt < b.createdAt) return -1;
@@ -53,6 +54,11 @@ export function ApproStockReport() {
     <>
       <Typography variant="h2">Produits bientôt ou déjà en rupture</Typography>
       <List dense sx={{ margin: 0 }}>
+        {stockReports.length === 0 && (
+          <Alert severity="success">
+            Aucun produit n'a été rapporté comme bientôt ou déjà en rupture.
+          </Alert>
+        )}
         {stockReports.map((item) => (
           <ListItem key={item.documentId}>
             <ListItemButton

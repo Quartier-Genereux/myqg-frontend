@@ -143,7 +143,7 @@ export function ShiftReportArray() {
         includeHeaders: false,
       }}
       localeText={{
-        noRowsLabel: "Aucun·e rapport de service ne correspond à cette requête",
+        noRowsLabel: "Aucun rapport de service ne correspond à cette requête",
       }}
       sx={{ border: 0 }}
       slotProps={dataGridSlotProps}

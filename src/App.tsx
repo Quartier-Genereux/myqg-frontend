@@ -169,7 +169,7 @@ dayjs.updateLocale("fr-FR", {
 
 const theme = createTheme({
   colorSchemes: {
-    dark: false,
+    dark: true,
     light: true,
   },
   palette: {
@@ -296,7 +296,7 @@ const queryClient = new QueryClient({
 
 function App() {
   return (
-    <ThemeProvider theme={theme} defaultMode="light" storageManager={null}>
+    <ThemeProvider theme={theme}>
       <CssBaseline />
       <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale="fr">
         <SnackbarProvider

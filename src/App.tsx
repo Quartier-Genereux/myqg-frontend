@@ -140,6 +140,22 @@ const Finances = lazy(() =>
   })),
 );
 
+const ClosingPeriodCreation = lazy(() =>
+  import("./routes/ClosingPeriodCreation").then((module) => ({
+    default: module.ClosingPeriodCreation,
+  })),
+);
+const ClosingPeriodEdition = lazy(() =>
+  import("./routes/ClosingPeriodEdition").then((module) => ({
+    default: module.ClosingPeriodEdition,
+  })),
+);
+const ClosingPeriods = lazy(() =>
+  import("./routes/ClosingPeriods").then((module) => ({
+    default: module.ClosingPeriods,
+  })),
+);
+
 const Home = lazy(() =>
   import("./routes/Home").then((module) => ({
     default: module.Home,
@@ -348,6 +364,22 @@ function App() {
                             <Route path=":memoId" element={<MemoEdition />} />
                           </Route>
                           <Route index element={<Memos />} />
+                        </Route>
+
+                        <Route path="closing-periods">
+                          <Route
+                            element={<AuthorizationGuard role="Animation" />}
+                          >
+                            <Route
+                              path="create"
+                              element={<ClosingPeriodCreation />}
+                            />
+                            <Route
+                              path=":closingPeriodId"
+                              element={<ClosingPeriodEdition />}
+                            />
+                          </Route>
+                          <Route index element={<ClosingPeriods />} />
                         </Route>
 
                         <Route

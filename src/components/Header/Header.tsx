@@ -13,6 +13,7 @@ import Toolbar from "@mui/material/Toolbar";
 import Typography from "@mui/material/Typography";
 import {
   BookText,
+  CalendarClock,
   CalendarDays,
   KeyRound,
   LogOut,
@@ -77,6 +78,12 @@ const menu: MenuItem[] = [
         to: "/finances",
         icon: <PiggyBank />,
         authorizedRoles: new Set(["Finances"]),
+      },
+      {
+        label: "Périodes de fermeture",
+        to: "/closing-periods",
+        icon: <CalendarClock />,
+        authorizedRoles: new Set(["Animation"]),
       },
     ],
   },

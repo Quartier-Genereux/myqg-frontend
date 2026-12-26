@@ -119,6 +119,7 @@ export function AnimationForm({ payload, setPayload }: Props) {
                       (role) => !currentRoles.has(role.documentId),
                     ) ?? userRoles.data[0],
                   minVolunteers: 1,
+                  maxVolunteers: 1,
                 },
               ],
             });

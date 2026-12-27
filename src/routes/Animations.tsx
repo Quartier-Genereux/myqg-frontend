@@ -30,10 +30,10 @@ export function Animations() {
           justifyContent: "space-between",
         }}
       >
-        <Typography variant="h2">Animations</Typography>
+        <Typography variant="h2">Programmation</Typography>
         {user && userHasRole(user, "Animation") && (
           <Link
-            href="/animations/create"
+            href="/programmation/create"
             component={Button}
             startIcon={<Plus size={20} />}
           >

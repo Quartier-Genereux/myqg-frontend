@@ -39,8 +39,8 @@ const menu: MenuItem[] = [
     authorizedRoles: new Set(["BG", "GO", "Animation"]),
   },
   {
-    label: "Animations",
-    to: "/animations",
+    label: "Programmation",
+    to: "/programmation",
     icon: <PartyPopper />,
     authorizedRoles: new Set(["BG", "GO", "Animation"]),
   },

@@ -32,7 +32,7 @@ export function AnimationTable({ animations }: Props) {
               key={animation.documentId}
               onClick={
                 canEdit
-                  ? () => navigate(`/animations/${animation.documentId}`)
+                  ? () => navigate(`/programmation/${animation.documentId}`)
                   : undefined
               }
               sx={canEdit ? { cursor: "pointer" } : undefined}

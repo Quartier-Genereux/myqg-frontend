@@ -327,7 +327,7 @@ function App() {
                           <Route path=":shiftId" element={<ShiftEdition />} />
                         </Route>
 
-                        <Route path="animations">
+                        <Route path="programmation">
                           <Route
                             element={<AuthorizationGuard role="Animation" />}
                           >

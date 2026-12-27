@@ -66,12 +66,12 @@ export function EditAnimation({ animationId }: Props) {
     if (!payloadIsReady(payload)) return;
 
     await mutateAsync(payload);
-    navigate(`/animations`);
+    navigate(`/programmation`);
   };
 
   const handleDelete = async () => {
     await deleteAnimation();
-    navigate("/animations");
+    navigate("/programmation");
   };
 
   if (error) return <Alert severity="error">{error.message}</Alert>;
@@ -81,8 +81,8 @@ export function EditAnimation({ animationId }: Props) {
   return (
     <Stack sx={{ gap: 3 }} component="form" onSubmit={onSubmit}>
       <Breadcrumbs aria-label="Fil d'ariane">
-        <Link underline="hover" color="inherit" href="/animations">
-          Animations
+        <Link underline="hover" color="inherit" href="/programmation">
+          Programmation
         </Link>
         <Typography sx={{ color: "text.primary" }}>
           {payload.category?.name}
@@ -103,7 +103,7 @@ export function EditAnimation({ animationId }: Props) {
         sx={{ marginY: 3 }}
         onClick={() => setShowDeleteModal(true)}
       >
-        Supprimer le créneau
+        Supprimer l'animation
       </Button>
 
       <ConfirmationModal

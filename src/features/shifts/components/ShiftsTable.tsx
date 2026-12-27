@@ -56,7 +56,9 @@ export function ShiftsTable({
   const shiftPerDay =
     shifts.reduce(
       (acc: Record<string, ShiftI[]>, shift: ShiftI) => {
-        const date = shift.startTime.toISOString().split("T")[0];
+        const date = new Date(shift.startTime.getTime() + 6 * 60 * 60 * 1000)
+          .toISOString()
+          .split("T")[0];
         if (acc[date]) {
           acc[date].push(shift);
         } else {
@@ -106,7 +108,7 @@ export function ShiftsTable({
                   disableRegistration={disableRegistration}
                   onClick={
                     canEditAnimations
-                      ? () => navigate(`/animations/${animation.documentId}`)
+                      ? () => navigate(`/programmation/${animation.documentId}`)
                       : undefined
                   }
                 />

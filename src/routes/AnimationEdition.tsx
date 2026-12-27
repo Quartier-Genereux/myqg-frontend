@@ -6,6 +6,6 @@ export function AnimationEdition() {
   const { animationId } = useParams<{
     animationId: AnimationI["documentId"];
   }>();
-  if (!animationId) return <Navigate to="/animations" replace />;
+  if (!animationId) return <Navigate to="/programmation" replace />;
   return <EditAnimation animationId={animationId} />;
 }

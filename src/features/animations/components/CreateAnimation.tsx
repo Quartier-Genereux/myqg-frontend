@@ -56,8 +56,8 @@ export function CreateAnimation() {
   return (
     <Stack sx={{ gap: 3 }} component="form" onSubmit={onSubmit}>
       <Breadcrumbs aria-label="Fil d'ariane">
-        <Link underline="hover" color="inherit" href="/animations">
-          Animations
+        <Link underline="hover" color="inherit" href="/programmation">
+          Programmation
         </Link>
         <Typography sx={{ color: "text.primary" }}>Création</Typography>
       </Breadcrumbs>

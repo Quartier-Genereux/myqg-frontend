@@ -49,10 +49,19 @@ export function CreateShift() {
     newShifts.sort(sortShiftByStartTime);
     setCreatedShifts(newShifts);
     const startTime = payload.endTime.clone();
+
     const endTime = startTime
       .clone()
       .add(payload.endTime.diff(payload.startTime));
-    setPayload({ ...payload, startTime, endTime });
+    setPayload({
+      ...payload,
+      startTime,
+      endTime,
+      date:
+        startTime.date() !== payload.startTime.date()
+          ? payload.date.clone().add(1, "day")
+          : payload.date,
+    });
   };
 
   return (

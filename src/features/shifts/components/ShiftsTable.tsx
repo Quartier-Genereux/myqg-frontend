@@ -56,7 +56,7 @@ export function ShiftsTable({
   const shiftPerDay =
     shifts.reduce(
       (acc: Record<string, ShiftI[]>, shift: ShiftI) => {
-        const date = new Date(shift.startTime.getTime() + 6 * 60 * 60 * 1000)
+        const date = new Date(shift.startTime.getTime() - 6 * 60 * 60 * 1000)
           .toISOString()
           .split("T")[0];
         if (acc[date]) {
